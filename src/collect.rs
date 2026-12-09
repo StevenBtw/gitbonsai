@@ -23,11 +23,11 @@ const USER_QUERY: &str = "query($login:String!){user(login:$login){login databas
 
 const WINDOW_QUERY: &str = "query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){contributionsCollection(from:$from,to:$to){\
 contributionCalendar{weeks{contributionDays{date contributionCount}}}\
-commitContributionsByRepository(maxRepositories:100){repository{nameWithOwner primaryLanguage{name color}}contributions(first:100){pageInfo{hasNextPage}nodes{occurredAt commitCount}}}\
-pullRequestContributionsByRepository(maxRepositories:100){repository{nameWithOwner primaryLanguage{name color}}contributions(first:100){pageInfo{hasNextPage}nodes{occurredAt}}}\
-issueContributionsByRepository(maxRepositories:100){repository{nameWithOwner primaryLanguage{name color}}contributions(first:100){pageInfo{hasNextPage}nodes{occurredAt}}}\
-pullRequestReviewContributionsByRepository(maxRepositories:100){repository{nameWithOwner primaryLanguage{name color}}contributions(first:100){pageInfo{hasNextPage}nodes{occurredAt}}}\
-repositoryContributions(first:100){pageInfo{hasNextPage}nodes{occurredAt repository{primaryLanguage{name color}}}}\
+commitContributionsByRepository(maxRepositories:100){repository{nameWithOwner}contributions(first:100){pageInfo{hasNextPage}nodes{occurredAt commitCount}}}\
+pullRequestContributionsByRepository(maxRepositories:100){repository{nameWithOwner}contributions(first:100){pageInfo{hasNextPage}nodes{occurredAt}}}\
+issueContributionsByRepository(maxRepositories:100){repository{nameWithOwner}contributions(first:100){pageInfo{hasNextPage}nodes{occurredAt}}}\
+pullRequestReviewContributionsByRepository(maxRepositories:100){repository{nameWithOwner}contributions(first:100){pageInfo{hasNextPage}nodes{occurredAt}}}\
+repositoryContributions(first:100){pageInfo{hasNextPage}nodes{occurredAt repository{nameWithOwner}}}\
 restrictedContributionsCount earliestRestrictedContributionDate latestRestrictedContributionDate\
 }}}";
 
@@ -49,13 +49,20 @@ pub trait GraphQl {
 
 /// The `data` of a GraphQL answer. An error that only says the user was not
 /// found leaves the data to tell (a `null` user is a misspelled login, which
-/// `collect` explains); any other error refuses the query.
+/// `collect` explains), and so does one about a repository of the languages
+/// query that is gone or closed to you (`r0`, `r1`, ...); any other error
+/// refuses the query.
 fn data_of(value: &Value) -> Result<Value, Error> {
     if let Some(errors) = value.get("errors").filter(|e| !e.is_null()) {
         let not_found = errors.as_array().is_some_and(|list| {
             list.iter().all(|e| {
-                e.get("type").and_then(Value::as_str) == Some("NOT_FOUND")
-                    && e.get("path") == Some(&json!(["user"]))
+                let kind = e.get("type").and_then(Value::as_str);
+                let path = e.pointer("/path/0").and_then(Value::as_str).unwrap_or("");
+                let repo = path
+                    .strip_prefix('r')
+                    .is_some_and(|i| !i.is_empty() && i.bytes().all(|b| b.is_ascii_digit()));
+                (kind == Some("NOT_FOUND") && e.get("path") == Some(&json!(["user"])))
+                    || (repo && matches!(kind, Some("NOT_FOUND" | "FORBIDDEN")))
             })
         });
         if !not_found {
@@ -201,6 +208,8 @@ pub fn collect(
             fetch_window(api, &login, *window, &mut acc)?;
             progress(&format!("progress {}/{total}", i + 1));
         }
+        progress("languages");
+        attribute(api, &mut acc)?;
     }
 
     // Fresh colors win; languages only in older days keep theirs.
@@ -465,6 +474,11 @@ pub fn parse_achievements(page: &str, login: &str) -> BTreeMap<String, u8> {
 struct Accumulator {
     totals: BTreeMap<Date, u32>,
     by_language: BTreeMap<Date, BTreeMap<String, u32>>,
+    /// Contributions per repository (`owner/name`) and day, until
+    /// [`attribute`] splits them over languages.
+    by_repo: BTreeMap<String, BTreeMap<Date, u32>>,
+    /// Each window's private count and the span GitHub gave it.
+    restricted: Vec<(DateRange, u32, Option<(Date, Date)>)>,
     colors: BTreeMap<String, Option<Rgb>>,
     truncated: Vec<DateRange>,
     /// Private contributions per day, spread from each window's count.
@@ -633,20 +647,12 @@ fn fetch_window(
         (&created, false),
     ] {
         for repo in repos {
-            let Some(language) = repo
-                .pointer("/repository/primaryLanguage")
-                .filter(|l| !l.is_null())
+            let Some(name) = repo
+                .pointer("/repository/nameWithOwner")
+                .and_then(Value::as_str)
             else {
                 continue;
             };
-            let Some(name) = language.get("name").and_then(Value::as_str) else {
-                continue;
-            };
-            let color = language
-                .get("color")
-                .and_then(Value::as_str)
-                .and_then(|c| c.parse::<Rgb>().ok());
-            acc.colors.entry(name.to_string()).or_insert(color);
             let nodes = repo
                 .pointer("/contributions/nodes")
                 .and_then(Value::as_array)
@@ -672,16 +678,14 @@ fn fetch_window(
                 } else {
                     1
                 };
-                *acc.by_language
-                    .entry(date)
-                    .or_default()
+                *acc.by_repo
                     .entry(name.to_string())
+                    .or_default()
+                    .entry(date)
                     .or_default() += n;
             }
         }
     }
-    // GitHub gives a window's private count, not its days: spread it over
-    // the days the languages leave something on.
     let count = collection
         .get("restrictedContributionsCount")
         .and_then(Value::as_u64)
@@ -697,6 +701,71 @@ fn fetch_window(
         };
         let span = day_of("earliestRestrictedContributionDate")
             .zip(day_of("latestRestrictedContributionDate"));
+        acc.restricted.push((window, count, span));
+    }
+    Ok(())
+}
+
+/// The most repositories one languages query asks about.
+const LANGUAGE_BATCH: usize = 50;
+
+/// Splits every repository's contributions over its languages, then spreads
+/// each window's private count over what the languages leave.
+///
+/// Languages come from one query per 50 repositories, after all windows,
+/// instead of inside every window's query: that keeps the API load of a run
+/// to about one extra call. A repository's work goes to all its languages
+/// at their share of its code, so the tree shows what the repositories are
+/// written in, not which lines you wrote.
+fn attribute(api: &dyn GraphQl, acc: &mut Accumulator) -> Result<(), Error> {
+    let names: Vec<String> = acc.by_repo.keys().cloned().collect();
+    for chunk in names.chunks(LANGUAGE_BATCH) {
+        let mut params = Vec::new();
+        let mut fields = Vec::new();
+        let mut variables: Vec<(String, String)> = Vec::new();
+        for (i, name) in chunk.iter().enumerate() {
+            let Some((owner, repo)) = name.split_once('/') else {
+                continue;
+            };
+            params.push(format!("$o{i}:String!,$n{i}:String!"));
+            fields.push(format!(
+                "r{i}:repository(owner:$o{i},name:$n{i}){{languages(first:100){{edges{{size node{{name color}}}}}}}}"
+            ));
+            variables.push((format!("o{i}"), owner.to_string()));
+            variables.push((format!("n{i}"), repo.to_string()));
+        }
+        if params.is_empty() {
+            continue;
+        }
+        let query = format!("query({}){{{}}}", params.join(","), fields.join(" "));
+        let refs: Vec<(&str, &str)> = variables
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.as_str()))
+            .collect();
+        let data = api.query(&query, &refs)?;
+        for (i, name) in chunk.iter().enumerate() {
+            let languages = languages_of(data.get(format!("r{i}")).unwrap_or(&Value::Null));
+            let Some(days) = acc.by_repo.get(name).filter(|_| !languages.is_empty()) else {
+                continue;
+            };
+            for (language, _, color) in &languages {
+                acc.colors.entry(language.clone()).or_insert(*color);
+            }
+            let sizes: Vec<u64> = languages.iter().map(|l| l.1).collect();
+            let mut carry = vec![0; sizes.len()];
+            for (date, &n) in days {
+                let day = acc.by_language.entry(*date).or_default();
+                for (i, k) in hand_out(&mut carry, &sizes, n).into_iter().enumerate() {
+                    if k > 0 {
+                        *day.entry(languages[i].0.clone()).or_default() += k;
+                    }
+                }
+            }
+        }
+    }
+    // GitHub gives a window's private count, not its days: spread it over
+    // the days the languages leave something on.
+    for (window, count, span) in std::mem::take(&mut acc.restricted) {
         let leftover: BTreeMap<Date, u32> = acc
             .totals
             .range(window.from..=window.to)
@@ -708,6 +777,57 @@ fn fetch_window(
         acc.private.extend(spread_private(&leftover, count, span));
     }
     Ok(())
+}
+
+/// Reads a repository's languages, largest first (by name on a tie): name,
+/// size in bytes and color. You get an empty list for a repository that is
+/// gone or that GitHub knows no language of; its work then counts as
+/// private.
+fn languages_of(repo: &Value) -> Vec<(String, u64, Option<Rgb>)> {
+    let edges = repo.pointer("/languages/edges").and_then(Value::as_array);
+    let mut out: Vec<(String, u64, Option<Rgb>)> = edges
+        .into_iter()
+        .flatten()
+        .filter_map(|edge| {
+            let name = edge.pointer("/node/name").and_then(Value::as_str)?;
+            let color = edge
+                .pointer("/node/color")
+                .and_then(Value::as_str)
+                .and_then(|c| c.parse::<Rgb>().ok());
+            let size = edge.get("size").and_then(Value::as_u64).unwrap_or(0);
+            Some((name.to_string(), size, color))
+        })
+        .collect();
+    out.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+    // Languages GitHub sized at nothing share the work equally.
+    if out.iter().all(|l| l.1 == 0) {
+        for l in &mut out {
+            l.1 = 1;
+        }
+    }
+    out
+}
+
+/// Splits `n` contributions over languages of `sizes`: each gets its share of
+/// `n` added to its `carry`, then every whole one goes to the largest carry
+/// (the larger language on a tie). The parts always sum to `n`, and a carry
+/// kept over a repository's days lets a small language take a turn on days
+/// of one commit, which rounding each day on its own would never give it.
+fn hand_out(carry: &mut [i128], sizes: &[u64], n: u32) -> Vec<u32> {
+    let total: i128 = sizes.iter().map(|&s| i128::from(s)).sum();
+    for (c, &s) in carry.iter_mut().zip(sizes) {
+        *c += i128::from(n) * i128::from(s);
+    }
+    let mut parts = vec![0; sizes.len()];
+    for _ in 0..n {
+        let Some(i) = (0..carry.len()).reduce(|a, b| if carry[b] > carry[a] { b } else { a })
+        else {
+            break;
+        };
+        carry[i] -= total;
+        parts[i] += 1;
+    }
+    parts
 }
 
 /// `count` private contributions over the days of `leftover` (what the
@@ -799,6 +919,9 @@ mod tests {
                     json!({"user": {"login": "octo", "databaseId": 42, "contributionsCollection": {"contributionYears": [2026]}}}),
                 );
             }
+            if query.contains("repository(owner:") {
+                return Ok(languages_answer(variables));
+            }
             let get = |name: &str| {
                 variables
                     .iter()
@@ -818,7 +941,7 @@ mod tests {
             Ok(json!({"user": {"contributionsCollection": {
                 "contributionCalendar": {"weeks": [{"contributionDays": days}]},
                 "commitContributionsByRepository": [{
-                    "repository": {"nameWithOwner": "octo/r", "primaryLanguage": {"name": "Rust", "color": "#dea584"}},
+                    "repository": {"nameWithOwner": "octo/Rust"},
                     "contributions": {"pageInfo": {"hasNextPage": span > self.split_above}, "nodes": nodes}
                 }],
                 "pullRequestContributionsByRepository": []
@@ -834,13 +957,43 @@ mod tests {
     }
 
     impl<F: Fn(Date, Date) -> Value> GraphQl for Scripted<F> {
-        fn query(&self, _query: &str, variables: &[(&str, &str)]) -> Result<Value, Error> {
+        fn query(&self, query: &str, variables: &[(&str, &str)]) -> Result<Value, Error> {
             *self.calls.borrow_mut() += 1;
+            if query.contains("repository(owner:") {
+                return Ok(languages_answer(variables));
+            }
             let get = |name: &str| variables.iter().find(|(n, _)| *n == name).unwrap().1;
             let from: Date = get("from")[..10].parse().unwrap();
             let to: Date = get("to")[..10].parse().unwrap();
             Ok(json!({"user": {"contributionsCollection": (self.answer)(from, to)}}))
         }
+    }
+
+    /// Answers the languages query: `octo/mixed` is 70% Rust, 19% TypeScript
+    /// and 11% Python, `octo/bare` has no language, `octo/gone` is not
+    /// there, and any other `octo/<L>` is all `<L>`.
+    fn languages_answer(variables: &[(&str, &str)]) -> Value {
+        let mut data = serde_json::Map::new();
+        for (key, name) in variables {
+            let Some(i) = key.strip_prefix('n') else {
+                continue;
+            };
+            let edges = match *name {
+                "mixed" => json!([
+                    {"size": 70, "node": {"name": "Rust", "color": "#dea584"}},
+                    {"size": 19, "node": {"name": "TypeScript", "color": null}},
+                    {"size": 11, "node": {"name": "Python", "color": null}}
+                ]),
+                "bare" => json!([]),
+                "gone" => {
+                    data.insert(format!("r{i}"), Value::Null);
+                    continue;
+                }
+                n => json!([{"size": 88, "node": {"name": n, "color": null}}]),
+            };
+            data.insert(format!("r{i}"), json!({"languages": {"edges": edges}}));
+        }
+        Value::Object(data)
     }
 
     fn calendar(from: Date, to: Date, count: u32) -> Value {
@@ -856,7 +1009,7 @@ mod tests {
             .map(|d| json!({"occurredAt": format!("{d}T12:00:00Z"), "commitCount": 1}))
             .collect();
         json!({
-            "repository": {"nameWithOwner": "octo/r", "primaryLanguage": {"name": language, "color": null}},
+            "repository": {"nameWithOwner": format!("octo/{language}")},
             "contributions": {"pageInfo": {"hasNextPage": more}, "nodes": nodes}
         })
     }
@@ -877,7 +1030,7 @@ mod tests {
                     "issueContributionsByRepository": [repo("Go", false, &[day])],
                     "pullRequestReviewContributionsByRepository": [repo("Go", false, &[day])],
                     "repositoryContributions": {"pageInfo": {"hasNextPage": false}, "nodes": [
-                        {"occurredAt": format!("{day}T09:00:00Z"), "repository": {"primaryLanguage": {"name": "Rust", "color": null}}}
+                        {"occurredAt": format!("{day}T09:00:00Z"), "repository": {"nameWithOwner": "octo/Rust"}}
                     ]},
                     "restrictedContributionsCount": 0
                 })
@@ -886,9 +1039,92 @@ mod tests {
         };
         let mut acc = Accumulator::default();
         fetch_window(&api, "octo", DateRange { from: day, to: day }, &mut acc).unwrap();
+        attribute(&api, &mut acc).unwrap();
         let langs = &acc.by_language[&day];
         assert_eq!((langs["Go"], langs["Rust"]), (2, 1), "{langs:?}");
         assert_eq!(acc.private.get(&day).copied().unwrap_or(0), 0);
+    }
+
+    #[test]
+    fn a_repos_work_is_split_over_its_languages() {
+        let from = d("2026-10-01");
+        let days: Vec<Date> = (0..88).map(|i| from.add_days(i)).collect();
+        let to = days[87];
+        let api = Scripted {
+            answer: |from, to| {
+                json!({
+                    "contributionCalendar": calendar(from, to, 1),
+                    "commitContributionsByRepository": [repo("mixed", false, &days)],
+                    "pullRequestContributionsByRepository": [],
+                    "restrictedContributionsCount": 0
+                })
+            },
+            calls: RefCell::new(0),
+        };
+        let mut acc = Accumulator::default();
+        fetch_window(&api, "octo", DateRange { from, to }, &mut acc).unwrap();
+        attribute(&api, &mut acc).unwrap();
+        let mut sum: BTreeMap<&str, u32> = BTreeMap::new();
+        for langs in acc.by_language.values() {
+            assert_eq!(langs.values().sum::<u32>(), 1, "one commit a day stays one");
+            for (name, n) in langs {
+                *sum.entry(name.as_str()).or_default() += n;
+            }
+        }
+        assert_eq!(
+            (sum["Rust"], sum["TypeScript"], sum["Python"]),
+            (61, 17, 10),
+            "61.6, 16.7 and 9.7, each within one: {sum:?}"
+        );
+        assert!(acc.private.is_empty());
+    }
+
+    #[test]
+    fn work_in_a_repo_without_languages_counts_as_private() {
+        let day = d("2026-10-05");
+        let api = Scripted {
+            answer: |from, to| {
+                json!({
+                    "contributionCalendar": calendar(from, to, 3),
+                    "commitContributionsByRepository": [
+                        repo("bare", false, &[day]),
+                        repo("gone", false, &[day]),
+                        repo("Go", false, &[day])
+                    ],
+                    "pullRequestContributionsByRepository": [],
+                    "restrictedContributionsCount": 19
+                })
+            },
+            calls: RefCell::new(0),
+        };
+        let mut acc = Accumulator::default();
+        fetch_window(&api, "octo", DateRange { from: day, to: day }, &mut acc).unwrap();
+        attribute(&api, &mut acc).unwrap();
+        assert_eq!(acc.by_language[&day], [("Go".to_string(), 1)].into());
+        assert_eq!(acc.private[&day], 2, "the leftover caps the private count");
+        assert_eq!(*api.calls.borrow(), 2, "one window, one languages query");
+    }
+
+    #[test]
+    fn a_repo_gone_from_the_languages_query_is_no_error() {
+        let gone = |kind: &str, path: Value| {
+            data_of(&json!({"data": {"r3": null}, "errors": [{"type": kind, "path": path}]}))
+        };
+        assert!(gone("NOT_FOUND", json!(["r3"])).is_ok());
+        assert!(gone("FORBIDDEN", json!(["r3"])).is_ok());
+        assert!(gone("FORBIDDEN", json!(["user"])).is_err());
+        assert!(gone("NOT_FOUND", json!(["rx"])).is_err());
+    }
+
+    #[test]
+    fn hand_out_gives_every_contribution_to_one_language() {
+        let mut carry = vec![0; 3];
+        assert_eq!(
+            hand_out(&mut carry, &[3, 19, 88], 88),
+            [3, 15, 70],
+            "2.4, 15.2 and 70.4"
+        );
+        assert_eq!(hand_out(&mut [0, 0], &[0, 0], 3).iter().sum::<u32>(), 3);
     }
 
     #[test]
@@ -910,6 +1146,7 @@ mod tests {
         let mut acc = Accumulator::default();
         fetch_window(&api, "octo", DateRange { from: a, to: b }, &mut acc).unwrap();
         assert_eq!(*api.calls.borrow(), 3, "the window and its two halves");
+        attribute(&api, &mut acc).unwrap();
         assert_eq!(acc.by_language[&b]["Go"], 1);
     }
 
@@ -931,6 +1168,7 @@ mod tests {
         };
         let mut acc = Accumulator::default();
         fetch_window(&api, "octo", DateRange { from: day, to: day }, &mut acc).unwrap();
+        attribute(&api, &mut acc).unwrap();
         assert_eq!(acc.private[&day], 2);
     }
 
@@ -1404,8 +1642,8 @@ mod tests {
             .days
             .iter()
             .any(|x| x.date == d("2026-02-10") && x.total == 99);
-        // Minus the user and archived queries.
-        (*fake.calls.borrow() - 2, marker)
+        // Minus the user, languages and archived queries.
+        (*fake.calls.borrow() - 3, marker)
     }
 
     /// `earlier()` with a starstruck x2 reached on two known days.
@@ -1514,8 +1752,8 @@ mod tests {
             &mut |_| {},
         )
         .unwrap();
-        // Minus the user and archived queries: every quarter of 2026 again.
-        assert_eq!(*fake.calls.borrow() - 2, 4, "full fetches every day again");
+        // Minus the user, languages and archived queries: every quarter of 2026 again.
+        assert_eq!(*fake.calls.borrow() - 3, 4, "full fetches every day again");
         assert_eq!(s.achievement_dates, previous.achievement_dates);
     }
 
