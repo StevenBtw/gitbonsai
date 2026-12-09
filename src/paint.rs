@@ -26,7 +26,9 @@ use crate::math;
 use crate::noise::hash01;
 use crate::render::{Num, PathData, Theme};
 use crate::rng::Rng;
-use crate::scene::{Chain, Scene, TILT, V3, WORLD, light, project, v_add, v_dot, v_norm, v_scale};
+use crate::scene::{
+    Chain, MAX_LIFT, Scene, TILT, V3, WORLD, light, project, v_add, v_dot, v_norm, v_scale,
+};
 use crate::style::{CENTER_X, SOIL_Y};
 
 /// The colors that don't come from the data.
@@ -1659,7 +1661,7 @@ pub fn paint(b: &Bonsai, config: &Config, theme: Theme) -> Painted {
             let depth =
                 fine[start..=end].iter().map(|p| p.3).sum::<f64>() / (end - start + 1) as f64;
             items.push((
-                depth + 400.0,
+                depth + 400.0 + MAX_LIFT,
                 format!(
                     r#"<path d="{}" fill="none" stroke="{}" stroke-width="{}" stroke-linecap="round" stroke-linejoin="round"/>"#,
                     d.as_str(),

@@ -63,6 +63,8 @@ The five real trees are grown from their public GitHub activity with `gitbonsai 
 | The shape | Mostly your last three years: steady, new languages, pauses, or a classic language |
 | A white trunk | A classic language such as COBOL or Fortran, still growing |
 
+The languages are those of the repositories you worked in, not of the lines you wrote: a repository's contributions are split over its languages by their share of its code. Reading your own lines would take an API call per commit; this takes one per 50 repositories.
+
 </details>
 
 ## Use it on your profile
@@ -70,7 +72,7 @@ The five real trees are grown from their public GitHub activity with `gitbonsai 
 Add the action to a weekly workflow in your profile repository (`<you>/<you>`); [examples/profile-workflow.yml](examples/profile-workflow.yml) is a complete one to copy to `.github/workflows/bonsai.yml`:
 
 ```yaml
-- uses: StevenBtw/gitbonsai@v0.6.4
+- uses: StevenBtw/gitbonsai@v0.7.0
   with:
     output-dir: assets   # bonsai-light.svg and bonsai-dark.svg
     legend: left         # optional: off (default), left or right
