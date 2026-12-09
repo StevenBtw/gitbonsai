@@ -4,30 +4,92 @@
   "account_id": 6483379,
   "range": {
     "from": "2007-01-01",
-    "to": "2026-11-26"
+    "to": "2026-12-08"
   },
-  "observed_on": "2026-11-26",
-  "collected_with": "gitbonsai 0.6.3",
+  "observed_on": "2026-12-08",
+  "collected_with": "gitbonsai 0.7.0",
   "language_colors": {
+    "AMPL": "#e6efbb",
+    "Astro": "#ff5a03",
+    "Awk": "#c30e9b",
     "Batchfile": "#c1f12e",
+    "BibTeX Style": null,
+    "BitBake": "#00bce4",
     "C": "#555555",
+    "C#": "#7355dd",
     "C++": "#f34b7d",
     "CMake": "#da3434",
+    "CSS": "#663399",
     "CoffeeScript": "#244776",
+    "Cuda": "#3a4e3a",
+    "Cython": "#fedf5b",
+    "Dhall": "#dfafff",
+    "Dockerfile": "#384d54",
+    "E": "#ccce35",
+    "Eiffel": "#4d6977",
+    "Emacs Lisp": "#c065db",
+    "Euphoria": "#ff790b",
+    "FPP": "#d37327",
+    "Forth": "#341708",
     "Fortran": "#4d41b1",
+    "GLSL": "#5686a5",
+    "Gherkin": "#5b2063",
+    "Gnuplot": "#f0a9f0",
+    "Go": "#00add8",
     "HCL": "#844fba",
+    "HIP": "#4f3a4f",
     "HTML": "#e34c26",
+    "Haskell": "#5e5086",
+    "Java": "#b07219",
     "JavaScript": "#f1e05a",
+    "Jinja": "#a52a22",
     "Julia": "#a270ba",
     "Jupyter Notebook": "#da5b0b",
+    "LLVM": "#185619",
+    "Lean": "#3d6ac9",
+    "Lex": "#dbca00",
+    "Limbo": null,
+    "Liquid": "#67b8de",
+    "Lua": "#000080",
+    "M": null,
+    "M4": null,
+    "MATLAB": "#e16737",
+    "MAXScript": "#00a6a6",
+    "Makefile": "#427819",
+    "Mako": "#7e858d",
+    "Mermaid": "#ff3670",
+    "Meson": "#007800",
+    "Mojo": "#ff4c1f",
+    "NASL": null,
     "NSIS": null,
+    "Nix": "#7e7eff",
+    "Objective-C": "#438eff",
+    "Objective-C++": "#6866fb",
+    "PHP": "#4f5d95",
+    "Pascal": "#e3f171",
+    "Pawn": "#dbb284",
     "Perl": "#0298c3",
+    "PowerShell": "#012456",
     "Python": "#3572a5",
+    "R": "#198ce7",
+    "Rebol": "#358a5b",
+    "Roff": "#ecdebe",
     "Ruby": "#701516",
     "Rust": "#dea584",
+    "SWIG": null,
+    "Scala": "#c22d40",
     "Shell": "#89e051",
+    "SmPL": "#c94949",
+    "Standard ML": "#dc566d",
+    "Starlark": "#76d275",
+    "Swift": "#f05138",
+    "SystemVerilog": "#dae1c2",
     "TeX": "#3d6117",
-    "TypeScript": "#3178c6"
+    "TypeScript": "#3178c6",
+    "XSLT": "#eb8ceb",
+    "Xonsh": "#285eef",
+    "Yacc": "#4b6c4b",
+    "sed": "#64b970"
   },
   "days": [
     {
@@ -147,7 +209,8 @@
       "date": "2014-02-08",
       "total": 12,
       "by_language": {
-        "Fortran": 11
+        "CMake": 1,
+        "Fortran": 10
       }
     },
     {
@@ -236,7 +299,7 @@
       "date": "2014-04-28",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "Perl": 1
       }
     },
     {
@@ -278,14 +341,16 @@
       "date": "2014-06-14",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Shell": 1
       }
     },
     {
       "date": "2014-06-15",
       "total": 12,
       "by_language": {
-        "Fortran": 12
+        "Fortran": 11,
+        "Pascal": 1
       }
     },
     {
@@ -306,7 +371,8 @@
       "date": "2014-06-18",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "CMake": 1,
+        "Fortran": 4
       }
     },
     {
@@ -411,7 +477,8 @@
       "date": "2014-07-19",
       "total": 8,
       "by_language": {
-        "Fortran": 8
+        "Fortran": 7,
+        "Python": 1
       }
     },
     {
@@ -476,7 +543,8 @@
       "date": "2014-09-09",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "Fortran": 2,
+        "Perl": 1
       }
     },
     {
@@ -539,7 +607,8 @@
       "date": "2014-12-22",
       "total": 10,
       "by_language": {
-        "Fortran": 9
+        "CMake": 1,
+        "Fortran": 8
       }
     },
     {
@@ -567,7 +636,8 @@
       "date": "2014-12-27",
       "total": 8,
       "by_language": {
-        "Fortran": 8
+        "Fortran": 7,
+        "Shell": 1
       }
     },
     {
@@ -581,7 +651,8 @@
       "date": "2014-12-29",
       "total": 2,
       "by_language": {
-        "Fortran": 2
+        "Fortran": 1,
+        "Pascal": 1
       }
     },
     {
@@ -616,7 +687,8 @@
       "date": "2015-01-06",
       "total": 4,
       "by_language": {
-        "Fortran": 3
+        "CMake": 1,
+        "Fortran": 2
       }
     },
     {
@@ -645,7 +717,8 @@
       "date": "2015-01-10",
       "total": 2,
       "by_language": {
-        "Fortran": 2
+        "C++": 1,
+        "Fortran": 1
       }
     },
     {
@@ -680,7 +753,8 @@
       "date": "2015-01-17",
       "total": 2,
       "by_language": {
-        "Fortran": 2,
+        "Fortran": 1,
+        "Perl": 1,
         "Python": 1
       }
     },
@@ -695,15 +769,16 @@
       "date": "2015-01-20",
       "total": 5,
       "by_language": {
-        "Python": 4
+        "HTML": 1,
+        "Python": 3
       }
     },
     {
       "date": "2015-01-21",
       "total": 4,
       "by_language": {
-        "Fortran": 4,
-        "Python": 1
+        "CSS": 1,
+        "Fortran": 4
       }
     },
     {
@@ -781,7 +856,8 @@
       "date": "2015-02-14",
       "total": 13,
       "by_language": {
-        "Fortran": 12,
+        "CMake": 1,
+        "Fortran": 11,
         "Python": 1
       }
     },
@@ -839,14 +915,17 @@
       "date": "2015-02-25",
       "total": 15,
       "by_language": {
-        "Fortran": 14
+        "Fortran": 12,
+        "Python": 1,
+        "Shell": 1
       }
     },
     {
       "date": "2015-02-26",
       "total": 10,
       "by_language": {
-        "Fortran": 11
+        "Fortran": 10,
+        "Pawn": 1
       }
     },
     {
@@ -860,7 +939,8 @@
       "date": "2015-02-28",
       "total": 19,
       "by_language": {
-        "Fortran": 21,
+        "CMake": 1,
+        "Fortran": 20,
         "Python": 1
       }
     },
@@ -869,7 +949,9 @@
       "total": 15,
       "by_language": {
         "C": 1,
-        "Fortran": 14
+        "Fortran": 12,
+        "Pascal": 1,
+        "Perl": 1
       }
     },
     {
@@ -883,7 +965,8 @@
       "date": "2015-03-03",
       "total": 15,
       "by_language": {
-        "Fortran": 16
+        "CMake": 1,
+        "Fortran": 15
       }
     },
     {
@@ -897,8 +980,9 @@
       "date": "2015-03-09",
       "total": 23,
       "by_language": {
-        "Fortran": 22,
-        "Python": 1
+        "Fortran": 21,
+        "Python": 1,
+        "Shell": 1
       }
     },
     {
@@ -940,7 +1024,9 @@
       "date": "2015-03-15",
       "total": 21,
       "by_language": {
-        "Fortran": 21
+        "CMake": 1,
+        "Fortran": 19,
+        "Perl": 1
       }
     },
     {
@@ -980,7 +1066,8 @@
       "date": "2015-04-26",
       "total": 8,
       "by_language": {
-        "Fortran": 8
+        "Fortran": 7,
+        "Python": 1
       }
     },
     {
@@ -1002,7 +1089,8 @@
       "date": "2015-05-04",
       "total": 9,
       "by_language": {
-        "Fortran": 6
+        "Fortran": 5,
+        "Pascal": 1
       }
     },
     {
@@ -1023,15 +1111,16 @@
       "date": "2015-05-09",
       "total": 13,
       "by_language": {
-        "Fortran": 10
+        "Fortran": 9,
+        "Python": 1
       }
     },
     {
       "date": "2015-05-10",
       "total": 2,
       "by_language": {
-        "Fortran": 1,
-        "Python": 4
+        "Fortran": 2,
+        "Python": 3
       }
     },
     {
@@ -1052,7 +1141,8 @@
       "date": "2015-05-25",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "CMake": 1,
+        "Fortran": 3
       }
     },
     {
@@ -1094,7 +1184,8 @@
       "date": "2015-06-08",
       "total": 2,
       "by_language": {
-        "Fortran": 2
+        "Fortran": 1,
+        "Shell": 1
       }
     },
     {
@@ -1144,7 +1235,8 @@
       "date": "2015-06-19",
       "total": 10,
       "by_language": {
-        "Fortran": 8,
+        "Fortran": 7,
+        "HTML": 1,
         "Python": 2
       }
     },
@@ -1194,15 +1286,17 @@
       "date": "2015-06-27",
       "total": 5,
       "by_language": {
-        "Fortran": 4,
-        "Python": 1
+        "CSS": 1,
+        "Fortran": 3,
+        "Perl": 1
       }
     },
     {
       "date": "2015-06-30",
       "total": 4,
       "by_language": {
-        "Fortran": 3
+        "Fortran": 2,
+        "Python": 1
       }
     },
     {
@@ -1237,7 +1331,8 @@
       "date": "2015-07-15",
       "total": 6,
       "by_language": {
-        "Fortran": 8
+        "CMake": 1,
+        "Fortran": 7
       }
     },
     {
@@ -1328,7 +1423,8 @@
       "date": "2015-08-02",
       "total": 6,
       "by_language": {
-        "Fortran": 7
+        "Fortran": 6,
+        "Pascal": 1
       }
     },
     {
@@ -1349,7 +1445,8 @@
       "date": "2015-08-05",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "CMake": 1,
+        "Fortran": 4
       }
     },
     {
@@ -1376,7 +1473,8 @@
       "date": "2015-08-17",
       "total": 22,
       "by_language": {
-        "Fortran": 21
+        "Fortran": 20,
+        "Python": 1
       }
     },
     {
@@ -1412,7 +1510,7 @@
       "date": "2015-08-24",
       "total": 2,
       "by_language": {
-        "Fortran": 1
+        "Shell": 1
       }
     },
     {
@@ -1426,8 +1524,9 @@
       "date": "2015-08-27",
       "total": 2,
       "by_language": {
-        "Fortran": 3,
-        "Python": 1
+        "Fortran": 2,
+        "HTML": 1,
+        "Shell": 1
       }
     },
     {
@@ -1547,7 +1646,8 @@
       "date": "2015-10-27",
       "total": 5,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Perl": 1
       }
     },
     {
@@ -1575,8 +1675,9 @@
       "date": "2015-10-31",
       "total": 18,
       "by_language": {
-        "Fortran": 17,
-        "Python": 1
+        "CMake": 1,
+        "Fortran": 15,
+        "Python": 2
       }
     },
     {
@@ -1612,14 +1713,16 @@
       "date": "2015-11-05",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "CMake": 1,
+        "Fortran": 2
       }
     },
     {
       "date": "2015-11-06",
       "total": 9,
       "by_language": {
-        "Fortran": 7
+        "Fortran": 6,
+        "Python": 1
       }
     },
     {
@@ -1718,21 +1821,24 @@
       "date": "2015-12-05",
       "total": 10,
       "by_language": {
-        "Fortran": 10
+        "Fortran": 9,
+        "Perl": 1
       }
     },
     {
       "date": "2015-12-06",
       "total": 12,
       "by_language": {
-        "Fortran": 12
+        "Fortran": 11,
+        "Python": 1
       }
     },
     {
       "date": "2015-12-07",
       "total": 13,
       "by_language": {
-        "Fortran": 13
+        "Fortran": 12,
+        "Python": 1
       }
     },
     {
@@ -2035,7 +2141,8 @@
       "date": "2016-02-13",
       "total": 9,
       "by_language": {
-        "Fortran": 7
+        "Fortran": 6,
+        "Python": 1
       },
       "private": 2
     },
@@ -2072,7 +2179,8 @@
       "date": "2016-02-18",
       "total": 4,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Python": 1
       }
     },
     {
@@ -2098,7 +2206,8 @@
       "date": "2016-02-25",
       "total": 9,
       "by_language": {
-        "Fortran": 9
+        "Fortran": 8,
+        "Python": 1
       }
     },
     {
@@ -2127,15 +2236,16 @@
       "date": "2016-02-29",
       "total": 15,
       "by_language": {
-        "Fortran": 11,
-        "Python": 1
+        "Fortran": 10,
+        "Python": 2
       }
     },
     {
       "date": "2016-03-01",
       "total": 14,
       "by_language": {
-        "Fortran": 17
+        "Fortran": 16,
+        "Python": 1
       }
     },
     {
@@ -2192,7 +2302,8 @@
       "date": "2016-03-16",
       "total": 5,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
@@ -2206,7 +2317,8 @@
       "date": "2016-03-23",
       "total": 2,
       "by_language": {
-        "Python": 2
+        "CSS": 1,
+        "Python": 1
       }
     },
     {
@@ -2248,7 +2360,8 @@
       "date": "2016-04-16",
       "total": 8,
       "by_language": {
-        "Fortran": 8
+        "CMake": 1,
+        "Fortran": 7
       }
     },
     {
@@ -2276,7 +2389,7 @@
       "date": "2016-04-20",
       "total": 2,
       "by_language": {
-        "Fortran": 1
+        "Shell": 1
       }
     },
     {
@@ -2298,14 +2411,16 @@
       "date": "2016-04-25",
       "total": 8,
       "by_language": {
-        "Fortran": 7
+        "Fortran": 6,
+        "Python": 1
       }
     },
     {
       "date": "2016-04-26",
       "total": 11,
       "by_language": {
-        "Fortran": 11
+        "Fortran": 10,
+        "Pascal": 1
       }
     },
     {
@@ -2319,21 +2434,24 @@
       "date": "2016-04-28",
       "total": 10,
       "by_language": {
-        "Fortran": 10
+        "CMake": 1,
+        "Fortran": 9
       }
     },
     {
       "date": "2016-04-29",
       "total": 16,
       "by_language": {
-        "Fortran": 14
+        "C++": 1,
+        "Fortran": 13
       }
     },
     {
       "date": "2016-04-30",
       "total": 11,
       "by_language": {
-        "Fortran": 12
+        "Fortran": 11,
+        "Perl": 1
       }
     },
     {
@@ -2347,14 +2465,16 @@
       "date": "2016-05-02",
       "total": 10,
       "by_language": {
-        "Fortran": 10
+        "CMake": 1,
+        "Fortran": 9
       }
     },
     {
       "date": "2016-05-03",
       "total": 11,
       "by_language": {
-        "Fortran": 12
+        "Fortran": 11,
+        "Shell": 1
       }
     },
     {
@@ -2382,7 +2502,8 @@
       "date": "2016-05-08",
       "total": 3,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Pascal": 1
       }
     },
     {
@@ -2424,7 +2545,7 @@
       "date": "2016-05-17",
       "total": 1,
       "by_language": {
-        "Python": 1
+        "HTML": 1
       }
     },
     {
@@ -2482,8 +2603,8 @@
       "date": "2016-06-07",
       "total": 2,
       "by_language": {
-        "Fortran": 1,
-        "Python": 1
+        "CSS": 1,
+        "Fortran": 1
       }
     },
     {
@@ -2509,7 +2630,8 @@
       "date": "2016-06-11",
       "total": 6,
       "by_language": {
-        "Fortran": 6,
+        "CMake": 1,
+        "Fortran": 5,
         "Python": 1
       }
     },
@@ -2524,7 +2646,8 @@
       "date": "2016-06-13",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Perl": 1
       }
     },
     {
@@ -2555,14 +2678,16 @@
       "date": "2016-06-25",
       "total": 17,
       "by_language": {
-        "Fortran": 17
+        "Fortran": 16,
+        "Shell": 1
       }
     },
     {
       "date": "2016-06-26",
       "total": 9,
       "by_language": {
-        "Fortran": 9
+        "CMake": 1,
+        "Fortran": 8
       }
     },
     {
@@ -2618,7 +2743,8 @@
       "date": "2016-07-29",
       "total": 2,
       "by_language": {
-        "Fortran": 2
+        "Fortran": 1,
+        "Pawn": 1
       }
     },
     {
@@ -2653,7 +2779,7 @@
       "date": "2016-08-19",
       "total": 2,
       "by_language": {
-        "Python": 1
+        "HTML": 1
       },
       "private": 1
     },
@@ -2714,8 +2840,8 @@
       "date": "2016-09-25",
       "total": 6,
       "by_language": {
-        "Fortran": 3,
-        "Python": 1
+        "CMake": 1,
+        "Fortran": 3
       }
     },
     {
@@ -2836,7 +2962,8 @@
       "date": "2016-11-24",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Python": 1
       }
     },
     {
@@ -2857,7 +2984,7 @@
       "date": "2016-12-02",
       "total": 2,
       "by_language": {
-        "Fortran": 1
+        "Perl": 1
       }
     },
     {
@@ -2892,7 +3019,8 @@
       "date": "2016-12-14",
       "total": 4,
       "by_language": {
-        "Fortran": 6
+        "Fortran": 5,
+        "Pascal": 1
       }
     },
     {
@@ -2949,14 +3077,16 @@
       "date": "2017-01-29",
       "total": 6,
       "by_language": {
-        "Fortran": 6
+        "CMake": 2,
+        "Fortran": 4
       }
     },
     {
       "date": "2017-01-30",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "CMake": 1,
+        "Fortran": 3
       }
     },
     {
@@ -2968,7 +3098,8 @@
       "date": "2017-02-05",
       "total": 16,
       "by_language": {
-        "Fortran": 17
+        "CMake": 1,
+        "Fortran": 16
       }
     },
     {
@@ -2983,7 +3114,7 @@
       "date": "2017-02-07",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "Shell": 1
       }
     },
     {
@@ -3004,14 +3135,17 @@
       "date": "2017-02-11",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "CMake": 1,
+        "Fortran": 3
       }
     },
     {
       "date": "2017-02-12",
       "total": 12,
       "by_language": {
-        "Fortran": 10
+        "CMake": 2,
+        "Fortran": 7,
+        "Perl": 1
       }
     },
     {
@@ -3025,14 +3159,16 @@
       "date": "2017-03-05",
       "total": 13,
       "by_language": {
-        "Fortran": 14
+        "Fortran": 13,
+        "Python": 1
       }
     },
     {
       "date": "2017-03-12",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "CMake": 1,
+        "Fortran": 4
       }
     },
     {
@@ -3053,7 +3189,8 @@
       "date": "2017-03-15",
       "total": 3,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Pascal": 1
       }
     },
     {
@@ -3067,14 +3204,16 @@
       "date": "2017-03-17",
       "total": 1,
       "by_language": {
-        "Fortran": 3
+        "Fortran": 2,
+        "Shell": 1
       }
     },
     {
       "date": "2017-03-19",
       "total": 10,
       "by_language": {
-        "Fortran": 9
+        "CMake": 1,
+        "Fortran": 8
       }
     },
     {
@@ -3109,14 +3248,16 @@
       "date": "2017-03-27",
       "total": 1,
       "by_language": {
-        "Python": 2
+        "CSS": 1,
+        "Python": 1
       }
     },
     {
       "date": "2017-03-31",
       "total": 3,
       "by_language": {
-        "Fortran": 2
+        "CMake": 1,
+        "Fortran": 1
       }
     },
     {
@@ -3130,7 +3271,8 @@
       "date": "2017-04-02",
       "total": 2,
       "by_language": {
-        "Fortran": 3
+        "Fortran": 2,
+        "Perl": 1
       }
     },
     {
@@ -3172,7 +3314,8 @@
       "date": "2017-04-22",
       "total": 6,
       "by_language": {
-        "C++": 6
+        "C++": 3,
+        "Fortran": 3
       }
     },
     {
@@ -3233,7 +3376,8 @@
       "date": "2017-05-29",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Python": 1
       }
     },
     {
@@ -3395,7 +3539,8 @@
       "date": "2017-07-29",
       "total": 18,
       "by_language": {
-        "Fortran": 18
+        "Fortran": 17,
+        "Python": 1
       }
     },
     {
@@ -3474,7 +3619,8 @@
       "date": "2017-08-23",
       "total": 15,
       "by_language": {
-        "Fortran": 14,
+        "CMake": 1,
+        "Fortran": 13,
         "Python": 1
       }
     },
@@ -3497,7 +3643,8 @@
       "date": "2017-08-26",
       "total": 7,
       "by_language": {
-        "Fortran": 8
+        "Fortran": 7,
+        "Shell": 1
       }
     },
     {
@@ -3511,7 +3658,8 @@
       "date": "2017-09-03",
       "total": 6,
       "by_language": {
-        "Fortran": 6
+        "Fortran": 5,
+        "Pascal": 1
       }
     },
     {
@@ -3540,14 +3688,16 @@
       "date": "2017-09-08",
       "total": 3,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
       "date": "2017-09-09",
       "total": 14,
       "by_language": {
-        "Fortran": 14
+        "Fortran": 13,
+        "Python": 1
       }
     },
     {
@@ -3635,7 +3785,7 @@
       "date": "2017-09-26",
       "total": 5,
       "by_language": {
-        "Fortran": 1
+        "Shell": 1
       },
       "private": 3
     },
@@ -3737,7 +3887,8 @@
       "date": "2017-11-05",
       "total": 6,
       "by_language": {
-        "Fortran": 6
+        "CMake": 1,
+        "Fortran": 5
       }
     },
     {
@@ -3929,7 +4080,8 @@
       "date": "2018-01-15",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "CMake": 1,
+        "Fortran": 2
       }
     },
     {
@@ -4046,7 +4198,8 @@
       "date": "2018-03-08",
       "total": 14,
       "by_language": {
-        "Fortran": 14
+        "Fortran": 13,
+        "Perl": 1
       }
     },
     {
@@ -4166,7 +4319,8 @@
       "date": "2018-04-14",
       "total": 14,
       "by_language": {
-        "Fortran": 13
+        "Fortran": 12,
+        "Python": 1
       }
     },
     {
@@ -4180,7 +4334,8 @@
       "date": "2018-04-20",
       "total": 15,
       "by_language": {
-        "Fortran": 13,
+        "CMake": 1,
+        "Fortran": 12,
         "Python": 1
       }
     },
@@ -4265,7 +4420,8 @@
       "date": "2018-06-07",
       "total": 6,
       "by_language": {
-        "Fortran": 6
+        "Fortran": 4,
+        "Python": 2
       }
     },
     {
@@ -4279,14 +4435,17 @@
       "date": "2018-06-09",
       "total": 20,
       "by_language": {
-        "Fortran": 21
+        "Fortran": 19,
+        "Perl": 1,
+        "Shell": 1
       }
     },
     {
       "date": "2018-06-10",
       "total": 11,
       "by_language": {
-        "Fortran": 12
+        "CMake": 1,
+        "Fortran": 11
       }
     },
     {
@@ -4314,7 +4473,8 @@
       "date": "2018-06-24",
       "total": 2,
       "by_language": {
-        "Fortran": 2
+        "Fortran": 1,
+        "Pascal": 1
       }
     },
     {
@@ -4335,14 +4495,16 @@
       "date": "2018-07-01",
       "total": 19,
       "by_language": {
-        "Fortran": 19
+        "C++": 1,
+        "Fortran": 18
       }
     },
     {
       "date": "2018-07-02",
       "total": 10,
       "by_language": {
-        "Fortran": 8
+        "CMake": 1,
+        "Fortran": 7
       }
     },
     {
@@ -4361,14 +4523,16 @@
       "date": "2018-07-07",
       "total": 10,
       "by_language": {
-        "Fortran": 10
+        "Fortran": 9,
+        "Perl": 1
       }
     },
     {
       "date": "2018-07-08",
       "total": 12,
       "by_language": {
-        "Fortran": 10
+        "Fortran": 9,
+        "Shell": 1
       }
     },
     {
@@ -4389,7 +4553,8 @@
       "date": "2018-07-12",
       "total": 13,
       "by_language": {
-        "Fortran": 10
+        "CMake": 1,
+        "Fortran": 9
       }
     },
     {
@@ -4403,7 +4568,8 @@
       "date": "2018-07-19",
       "total": 7,
       "by_language": {
-        "Fortran": 7
+        "Fortran": 6,
+        "Pascal": 1
       }
     },
     {
@@ -4417,7 +4583,8 @@
       "date": "2018-07-21",
       "total": 7,
       "by_language": {
-        "Fortran": 7
+        "Fortran": 6,
+        "Perl": 1
       }
     },
     {
@@ -4438,7 +4605,8 @@
       "date": "2018-07-29",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "CMake": 1,
+        "Fortran": 2
       }
     },
     {
@@ -4487,7 +4655,8 @@
       "date": "2018-08-27",
       "total": 7,
       "by_language": {
-        "Fortran": 7
+        "Fortran": 6,
+        "Python": 1
       }
     },
     {
@@ -4508,7 +4677,8 @@
       "date": "2018-08-30",
       "total": 2,
       "by_language": {
-        "Fortran": 3
+        "Fortran": 2,
+        "Python": 1
       }
     },
     {
@@ -4529,7 +4699,8 @@
       "date": "2018-09-03",
       "total": 14,
       "by_language": {
-        "Fortran": 14
+        "Fortran": 13,
+        "Python": 1
       }
     },
     {
@@ -4599,14 +4770,15 @@
       "date": "2018-10-01",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "Fortran": 2,
+        "Shell": 1
       }
     },
     {
       "date": "2018-10-08",
       "total": 1,
       "by_language": {
-        "C++": 1
+        "Fortran": 1
       }
     },
     {
@@ -4680,7 +4852,8 @@
       "date": "2019-01-17",
       "total": 2,
       "by_language": {
-        "Fortran": 2
+        "CMake": 1,
+        "Fortran": 1
       }
     },
     {
@@ -4695,35 +4868,40 @@
       "date": "2019-01-20",
       "total": 8,
       "by_language": {
-        "Fortran": 9
+        "Fortran": 8,
+        "Pawn": 1
       }
     },
     {
       "date": "2019-01-21",
       "total": 23,
       "by_language": {
-        "Fortran": 23
+        "Fortran": 22,
+        "Perl": 1
       }
     },
     {
       "date": "2019-01-26",
       "total": 14,
       "by_language": {
-        "Fortran": 14
+        "CMake": 1,
+        "Fortran": 13
       }
     },
     {
       "date": "2019-01-27",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Pascal": 1
       }
     },
     {
       "date": "2019-02-02",
       "total": 2,
       "by_language": {
-        "Fortran": 2
+        "Fortran": 1,
+        "Python": 1
       }
     },
     {
@@ -4906,14 +5084,16 @@
       "date": "2019-04-24",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "CMake": 1,
+        "Fortran": 3
       }
     },
     {
       "date": "2019-04-29",
       "total": 7,
       "by_language": {
-        "Fortran": 7
+        "Fortran": 6,
+        "Python": 1
       }
     },
     {
@@ -4955,7 +5135,8 @@
       "date": "2019-06-16",
       "total": 10,
       "by_language": {
-        "Fortran": 10
+        "Fortran": 9,
+        "Shell": 1
       }
     },
     {
@@ -4976,7 +5157,8 @@
       "date": "2019-06-23",
       "total": 12,
       "by_language": {
-        "Fortran": 12
+        "CMake": 1,
+        "Fortran": 11
       }
     },
     {
@@ -5004,7 +5186,8 @@
       "date": "2019-07-07",
       "total": 6,
       "by_language": {
-        "Fortran": 6
+        "Fortran": 5,
+        "Perl": 1
       }
     },
     {
@@ -5032,7 +5215,8 @@
       "date": "2019-07-11",
       "total": 5,
       "by_language": {
-        "Fortran": 4
+        "CMake": 1,
+        "Fortran": 3
       }
     },
     {
@@ -5060,7 +5244,8 @@
       "date": "2019-07-19",
       "total": 3,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Pascal": 1
       }
     },
     {
@@ -5114,14 +5299,15 @@
       "date": "2019-09-01",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
       "date": "2019-09-02",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "Python": 1
       }
     },
     {
@@ -5135,7 +5321,8 @@
       "date": "2019-09-08",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
@@ -5230,7 +5417,8 @@
       "date": "2019-10-15",
       "total": 2,
       "by_language": {
-        "Fortran": 2
+        "CMake": 1,
+        "Fortran": 1
       }
     },
     {
@@ -5271,7 +5459,8 @@
       "date": "2019-10-27",
       "total": 10,
       "by_language": {
-        "TeX": 3
+        "Fortran": 1,
+        "TeX": 2
       },
       "private": 5
     },
@@ -5335,7 +5524,8 @@
       "total": 2,
       "by_language": {
         "Fortran": 1,
-        "TeX": 2
+        "Rust": 1,
+        "TeX": 1
       }
     },
     {
@@ -5380,7 +5570,8 @@
       "date": "2019-11-18",
       "total": 33,
       "by_language": {
-        "Fortran": 31,
+        "Fortran": 29,
+        "Python": 2,
         "TeX": 2
       }
     },
@@ -5424,8 +5615,8 @@
       "date": "2019-11-24",
       "total": 5,
       "by_language": {
-        "Fortran": 3,
-        "TeX": 2
+        "Fortran": 4,
+        "TeX": 1
       }
     },
     {
@@ -5661,14 +5852,16 @@
       "date": "2020-04-04",
       "total": 18,
       "by_language": {
-        "Fortran": 18
+        "CMake": 1,
+        "Fortran": 17
       }
     },
     {
       "date": "2020-04-05",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Perl": 1
       }
     },
     {
@@ -5703,7 +5896,9 @@
       "date": "2020-04-21",
       "total": 3,
       "by_language": {
-        "HTML": 4
+        "CSS": 1,
+        "HTML": 2,
+        "JavaScript": 1
       }
     },
     {
@@ -5756,7 +5951,8 @@
       "date": "2020-06-14",
       "total": 4,
       "by_language": {
-        "Fortran": 3
+        "C++": 1,
+        "Fortran": 2
       }
     },
     {
@@ -5784,7 +5980,8 @@
       "date": "2020-06-21",
       "total": 17,
       "by_language": {
-        "Fortran": 14
+        "CMake": 1,
+        "Fortran": 13
       }
     },
     {
@@ -5845,28 +6042,31 @@
       "date": "2020-10-04",
       "total": 2,
       "by_language": {
-        "Fortran": 2
+        "Fortran": 1,
+        "Python": 1
       }
     },
     {
       "date": "2020-10-07",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 3,
+        "Python": 2
       }
     },
     {
       "date": "2020-10-10",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
       "date": "2020-10-12",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "Python": 1
       }
     },
     {
@@ -5986,7 +6186,7 @@
       "date": "2020-12-10",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "Shell": 1
       }
     },
     {
@@ -6019,7 +6219,8 @@
       "date": "2020-12-30",
       "total": 9,
       "by_language": {
-        "Fortran": 10
+        "Fortran": 9,
+        "Pascal": 1
       }
     },
     {
@@ -6089,21 +6290,23 @@
       "date": "2021-03-22",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "Python": 1
       }
     },
     {
       "date": "2021-04-25",
       "total": 46,
       "by_language": {
-        "Fortran": 46
+        "Fortran": 42,
+        "Python": 4
       }
     },
     {
       "date": "2021-04-26",
       "total": 14,
       "by_language": {
-        "Fortran": 14
+        "Fortran": 12,
+        "Python": 2
       }
     },
     {
@@ -6194,14 +6397,16 @@
       "date": "2021-05-23",
       "total": 12,
       "by_language": {
-        "Fortran": 12
+        "Fortran": 11,
+        "TeX": 1
       }
     },
     {
       "date": "2021-05-24",
       "total": 17,
       "by_language": {
-        "Fortran": 18
+        "Fortran": 16,
+        "TeX": 2
       }
     },
     {
@@ -6215,7 +6420,8 @@
       "date": "2021-05-26",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "TeX": 1
       }
     },
     {
@@ -6229,7 +6435,9 @@
       "date": "2021-05-31",
       "total": 21,
       "by_language": {
-        "Fortran": 20
+        "CMake": 1,
+        "Fortran": 18,
+        "Perl": 1
       }
     },
     {
@@ -6250,7 +6458,10 @@
       "date": "2021-06-05",
       "total": 36,
       "by_language": {
-        "Fortran": 32,
+        "CMake": 1,
+        "Fortran": 29,
+        "Shell": 1,
+        "TeX": 1,
         "TypeScript": 1
       }
     },
@@ -6284,7 +6495,8 @@
       "date": "2021-06-20",
       "total": 14,
       "by_language": {
-        "Fortran": 11
+        "Fortran": 10,
+        "Python": 1
       }
     },
     {
@@ -6362,7 +6574,7 @@
       "total": 2,
       "by_language": {
         "Fortran": 1,
-        "Python": 1
+        "HTML": 1
       }
     },
     {
@@ -6468,7 +6680,9 @@
       "date": "2021-08-14",
       "total": 29,
       "by_language": {
-        "Fortran": 26
+        "CMake": 1,
+        "Fortran": 24,
+        "Perl": 1
       }
     },
     {
@@ -6482,7 +6696,8 @@
       "date": "2021-08-16",
       "total": 10,
       "by_language": {
-        "Fortran": 10
+        "Fortran": 9,
+        "Pascal": 1
       }
     },
     {
@@ -6552,14 +6767,16 @@
       "date": "2021-08-26",
       "total": 10,
       "by_language": {
-        "Fortran": 10
+        "Fortran": 9,
+        "Python": 1
       }
     },
     {
       "date": "2021-08-27",
       "total": 22,
       "by_language": {
-        "Fortran": 21
+        "CMake": 6,
+        "Fortran": 15
       }
     },
     {
@@ -6575,7 +6792,8 @@
       "total": 25,
       "by_language": {
         "Fortran": 20,
-        "HTML": 2
+        "HTML": 1,
+        "JavaScript": 1
       }
     },
     {
@@ -6583,7 +6801,7 @@
       "total": 18,
       "by_language": {
         "Fortran": 20,
-        "Python": 1
+        "Shell": 1
       }
     },
     {
@@ -6617,7 +6835,8 @@
       "date": "2021-09-10",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Shell": 1
       }
     },
     {
@@ -6638,21 +6857,27 @@
       "date": "2021-09-18",
       "total": 16,
       "by_language": {
-        "Fortran": 16
+        "C": 1,
+        "Fortran": 14,
+        "Python": 1
       }
     },
     {
       "date": "2021-09-19",
       "total": 23,
       "by_language": {
-        "Fortran": 23
+        "C": 1,
+        "Fortran": 20,
+        "Python": 2
       }
     },
     {
       "date": "2021-09-20",
       "total": 11,
       "by_language": {
-        "Fortran": 11
+        "C": 1,
+        "Fortran": 9,
+        "Python": 1
       }
     },
     {
@@ -6792,7 +7017,8 @@
       "date": "2021-10-30",
       "total": 9,
       "by_language": {
-        "Fortran": 9
+        "Fortran": 8,
+        "Python": 1
       }
     },
     {
@@ -6833,7 +7059,8 @@
       "date": "2021-11-06",
       "total": 6,
       "by_language": {
-        "Fortran": 6
+        "Fortran": 5,
+        "Perl": 1
       }
     },
     {
@@ -6898,14 +7125,16 @@
       "date": "2021-11-24",
       "total": 41,
       "by_language": {
-        "Fortran": 40
+        "Fortran": 39,
+        "Python": 1
       }
     },
     {
       "date": "2021-11-25",
       "total": 22,
       "by_language": {
-        "Fortran": 23
+        "Fortran": 22,
+        "Python": 1
       }
     },
     {
@@ -7032,7 +7261,8 @@
       "date": "2021-12-14",
       "total": 11,
       "by_language": {
-        "Fortran": 11
+        "CMake": 2,
+        "Fortran": 9
       }
     },
     {
@@ -7130,7 +7360,8 @@
       "date": "2022-01-01",
       "total": 38,
       "by_language": {
-        "Fortran": 38
+        "Fortran": 36,
+        "Python": 2
       }
     },
     {
@@ -7225,14 +7456,17 @@
       "date": "2022-01-25",
       "total": 10,
       "by_language": {
-        "Fortran": 10
+        "Fortran": 8,
+        "Meson": 1,
+        "Python": 1
       }
     },
     {
       "date": "2022-01-26",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
@@ -7245,7 +7479,8 @@
       "date": "2022-01-29",
       "total": 22,
       "by_language": {
-        "Python": 19
+        "Python": 18,
+        "Shell": 1
       },
       "private": 1
     },
@@ -7253,8 +7488,10 @@
       "date": "2022-01-30",
       "total": 12,
       "by_language": {
-        "Fortran": 11,
-        "Python": 4
+        "CMake": 1,
+        "Fortran": 10,
+        "Python": 3,
+        "Shell": 1
       }
     },
     {
@@ -7269,7 +7506,8 @@
       "date": "2022-02-01",
       "total": 14,
       "by_language": {
-        "Fortran": 6,
+        "C": 1,
+        "Fortran": 5,
         "Python": 1
       },
       "private": 3
@@ -7278,7 +7516,8 @@
       "date": "2022-02-02",
       "total": 21,
       "by_language": {
-        "Fortran": 25
+        "Fortran": 24,
+        "Python": 1
       }
     },
     {
@@ -7299,7 +7538,9 @@
       "date": "2022-02-06",
       "total": 17,
       "by_language": {
-        "Fortran": 17
+        "Fortran": 15,
+        "Python": 1,
+        "Shell": 1
       }
     },
     {
@@ -7325,7 +7566,8 @@
       "date": "2022-02-13",
       "total": 10,
       "by_language": {
-        "Fortran": 5
+        "CMake": 1,
+        "Fortran": 4
       },
       "private": 2
     },
@@ -7372,9 +7614,9 @@
       "date": "2022-02-21",
       "total": 15,
       "by_language": {
-        "Fortran": 15,
-        "Python": 3,
-        "Shell": 1
+        "CSS": 1,
+        "Fortran": 16,
+        "Python": 2
       }
     },
     {
@@ -7409,7 +7651,7 @@
       "date": "2022-03-01",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "C": 1
       }
     },
     {
@@ -7431,14 +7673,16 @@
       "date": "2022-03-05",
       "total": 10,
       "by_language": {
-        "Fortran": 10
+        "Fortran": 9,
+        "Python": 1
       }
     },
     {
       "date": "2022-03-06",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "C": 1,
+        "Fortran": 2
       }
     },
     {
@@ -7452,7 +7696,9 @@
       "date": "2022-03-12",
       "total": 40,
       "by_language": {
-        "Fortran": 36,
+        "C": 1,
+        "Fortran": 31,
+        "Python": 4,
         "Shell": 3
       },
       "private": 1
@@ -7461,7 +7707,8 @@
       "date": "2022-03-13",
       "total": 2,
       "by_language": {
-        "Fortran": 3
+        "C": 1,
+        "Fortran": 2
       }
     },
     {
@@ -7491,7 +7738,8 @@
       "date": "2022-03-20",
       "total": 45,
       "by_language": {
-        "Fortran": 41
+        "Fortran": 40,
+        "Python": 1
       },
       "private": 2
     },
@@ -7506,22 +7754,24 @@
       "date": "2022-03-25",
       "total": 6,
       "by_language": {
-        "C++": 6
+        "C++": 3,
+        "Fortran": 3
       }
     },
     {
       "date": "2022-03-26",
       "total": 17,
       "by_language": {
-        "C++": 3,
-        "Fortran": 14
+        "C++": 2,
+        "Fortran": 15
       }
     },
     {
       "date": "2022-03-27",
       "total": 7,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       },
       "private": 1
     },
@@ -7529,29 +7779,33 @@
       "date": "2022-03-28",
       "total": 3,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
       "date": "2022-04-02",
       "total": 11,
       "by_language": {
-        "Fortran": 11
+        "Fortran": 10,
+        "Shell": 1
       }
     },
     {
       "date": "2022-04-03",
       "total": 20,
       "by_language": {
-        "C++": 2,
-        "Fortran": 18
+        "C++": 1,
+        "CMake": 3,
+        "Fortran": 16
       }
     },
     {
       "date": "2022-04-05",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "Fortran": 2,
+        "Python": 1
       }
     },
     {
@@ -7579,7 +7833,8 @@
       "date": "2022-04-14",
       "total": 21,
       "by_language": {
-        "Fortran": 19
+        "CMake": 2,
+        "Fortran": 17
       }
     },
     {
@@ -7608,7 +7863,8 @@
       "date": "2022-04-22",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "CMake": 1,
+        "Fortran": 2
       }
     },
     {
@@ -7799,7 +8055,8 @@
       "date": "2022-06-07",
       "total": 7,
       "by_language": {
-        "Fortran": 7
+        "Fortran": 6,
+        "Meson": 1
       }
     },
     {
@@ -7869,7 +8126,8 @@
       "date": "2022-06-27",
       "total": 14,
       "by_language": {
-        "Fortran": 16
+        "Fortran": 14,
+        "Shell": 2
       }
     },
     {
@@ -7897,7 +8155,7 @@
       "date": "2022-07-05",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "Julia": 1
       }
     },
     {
@@ -7917,7 +8175,8 @@
       "date": "2022-07-30",
       "total": 4,
       "by_language": {
-        "Fortran": 3,
+        "Fortran": 2,
+        "Python": 1,
         "TeX": 1
       }
     },
@@ -7925,7 +8184,8 @@
       "date": "2022-07-31",
       "total": 19,
       "by_language": {
-        "Fortran": 15
+        "Fortran": 14,
+        "Python": 1
       },
       "private": 3
     },
@@ -7933,7 +8193,8 @@
       "date": "2022-08-01",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
@@ -7963,21 +8224,24 @@
       "total": 4,
       "by_language": {
         "Fortran": 2,
-        "Python": 2
+        "HTML": 1,
+        "Python": 1
       }
     },
     {
       "date": "2022-08-06",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Shell": 1
       }
     },
     {
       "date": "2022-08-07",
       "total": 17,
       "by_language": {
-        "Fortran": 17
+        "Fortran": 15,
+        "Python": 2
       }
     },
     {
@@ -8089,7 +8353,8 @@
       "date": "2022-09-18",
       "total": 18,
       "by_language": {
-        "Fortran": 13
+        "Fortran": 12,
+        "Python": 1
       },
       "private": 4
     },
@@ -8153,14 +8418,15 @@
       "date": "2022-09-27",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "Python": 1
       }
     },
     {
       "date": "2022-09-28",
       "total": 2,
       "by_language": {
-        "Fortran": 2
+        "Fortran": 1,
+        "Python": 1
       }
     },
     {
@@ -8174,7 +8440,7 @@
       "date": "2022-09-30",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "Python": 1
       }
     },
     {
@@ -8188,7 +8454,8 @@
       "date": "2022-10-02",
       "total": 18,
       "by_language": {
-        "Fortran": 17
+        "Fortran": 16,
+        "Python": 1
       },
       "private": 1
     },
@@ -8273,7 +8540,8 @@
       "date": "2022-10-22",
       "total": 10,
       "by_language": {
-        "Fortran": 10
+        "C++": 1,
+        "Fortran": 9
       }
     },
     {
@@ -8518,21 +8786,24 @@
       "date": "2022-12-30",
       "total": 9,
       "by_language": {
-        "Fortran": 6
+        "Fortran": 5,
+        "Python": 1
       }
     },
     {
       "date": "2022-12-31",
       "total": 32,
       "by_language": {
-        "Fortran": 35
+        "Fortran": 34,
+        "Python": 1
       }
     },
     {
       "date": "2023-01-02",
       "total": 11,
       "by_language": {
-        "Fortran": 11
+        "Fortran": 10,
+        "Python": 1
       }
     },
     {
@@ -8582,7 +8853,8 @@
       "date": "2023-01-16",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Python": 1
       }
     },
     {
@@ -8704,7 +8976,8 @@
       "date": "2023-02-11",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "C": 1,
+        "Fortran": 3
       }
     },
     {
@@ -8744,14 +9017,17 @@
       "date": "2023-02-18",
       "total": 10,
       "by_language": {
-        "Shell": 10
+        "Fortran": 1,
+        "Python": 3,
+        "Shell": 6
       }
     },
     {
       "date": "2023-02-19",
       "total": 5,
       "by_language": {
-        "Shell": 5
+        "Python": 2,
+        "Shell": 3
       }
     },
     {
@@ -8894,7 +9170,8 @@
       "date": "2023-04-18",
       "total": 5,
       "by_language": {
-        "Fortran": 4
+        "CMake": 1,
+        "Fortran": 3
       }
     },
     {
@@ -8940,7 +9217,7 @@
       "date": "2023-05-26",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "CMake": 1
       }
     },
     {
@@ -9024,7 +9301,8 @@
       "date": "2023-06-19",
       "total": 24,
       "by_language": {
-        "Fortran": 24
+        "Fortran": 22,
+        "Python": 2
       }
     },
     {
@@ -9052,14 +9330,16 @@
       "date": "2023-06-25",
       "total": 18,
       "by_language": {
-        "Fortran": 19
+        "Fortran": 18,
+        "Python": 1
       }
     },
     {
       "date": "2023-06-26",
       "total": 11,
       "by_language": {
-        "Fortran": 11
+        "Fortran": 10,
+        "Python": 1
       }
     },
     {
@@ -9087,14 +9367,16 @@
       "date": "2023-06-30",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "Fortran": 2,
+        "Python": 1
       }
     },
     {
       "date": "2023-07-01",
       "total": 19,
       "by_language": {
-        "Fortran": 19
+        "Fortran": 18,
+        "Python": 1
       }
     },
     {
@@ -9109,14 +9391,16 @@
       "date": "2023-07-03",
       "total": 10,
       "by_language": {
-        "Fortran": 10
+        "Fortran": 9,
+        "Python": 1
       }
     },
     {
       "date": "2023-07-04",
       "total": 12,
       "by_language": {
-        "Fortran": 11
+        "Fortran": 10,
+        "Python": 1
       },
       "private": 1
     },
@@ -9139,7 +9423,8 @@
       "date": "2023-07-07",
       "total": 8,
       "by_language": {
-        "Fortran": 8
+        "Fortran": 7,
+        "Python": 1
       }
     },
     {
@@ -9153,7 +9438,8 @@
       "date": "2023-07-09",
       "total": 25,
       "by_language": {
-        "Fortran": 25
+        "Fortran": 23,
+        "Python": 2
       }
     },
     {
@@ -9174,7 +9460,8 @@
       "date": "2023-07-16",
       "total": 31,
       "by_language": {
-        "Fortran": 31
+        "Fortran": 29,
+        "Python": 2
       }
     },
     {
@@ -9196,7 +9483,8 @@
       "date": "2023-07-19",
       "total": 4,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Python": 1
       }
     },
     {
@@ -9240,7 +9528,8 @@
       "date": "2023-07-25",
       "total": 4,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Python": 1
       }
     },
     {
@@ -9254,7 +9543,8 @@
       "date": "2023-07-29",
       "total": 14,
       "by_language": {
-        "Fortran": 14
+        "Fortran": 13,
+        "Python": 1
       }
     },
     {
@@ -9268,7 +9558,8 @@
       "date": "2023-09-03",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "Fortran": 2,
+        "Python": 1
       }
     },
     {
@@ -9343,7 +9634,8 @@
       "date": "2023-10-09",
       "total": 11,
       "by_language": {
-        "Fortran": 10
+        "Fortran": 9,
+        "Python": 1
       }
     },
     {
@@ -9357,7 +9649,8 @@
       "date": "2023-10-11",
       "total": 3,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
@@ -9378,14 +9671,16 @@
       "date": "2023-10-22",
       "total": 25,
       "by_language": {
-        "Fortran": 20
+        "CMake": 6,
+        "Fortran": 14
       }
     },
     {
       "date": "2023-10-23",
       "total": 8,
       "by_language": {
-        "Fortran": 13
+        "CMake": 4,
+        "Fortran": 9
       }
     },
     {
@@ -9436,7 +9731,9 @@
       "date": "2023-11-18",
       "total": 10,
       "by_language": {
-        "Fortran": 8
+        "CMake": 2,
+        "Fortran": 5,
+        "Pascal": 1
       },
       "private": 2
     },
@@ -9697,8 +9994,7 @@
       "date": "2024-01-06",
       "total": 27,
       "by_language": {
-        "C++": 1,
-        "Fortran": 25,
+        "Fortran": 26,
         "Python": 1
       }
     },
@@ -9762,7 +10058,8 @@
       "date": "2024-01-22",
       "total": 12,
       "by_language": {
-        "Fortran": 12
+        "Fortran": 9,
+        "Python": 3
       }
     },
     {
@@ -9770,7 +10067,7 @@
       "total": 19,
       "by_language": {
         "Fortran": 17,
-        "Python": 1
+        "HTML": 1
       },
       "private": 1
     },
@@ -9835,7 +10132,8 @@
       "total": 5,
       "by_language": {
         "Fortran": 3,
-        "Python": 2
+        "Meson": 1,
+        "Python": 1
       }
     },
     {
@@ -9872,7 +10170,8 @@
       "date": "2024-02-08",
       "total": 3,
       "by_language": {
-        "Fortran": 2
+        "Fortran": 1,
+        "Python": 1
       },
       "private": 1
     },
@@ -9887,8 +10186,8 @@
       "date": "2024-02-10",
       "total": 22,
       "by_language": {
-        "Fortran": 20,
-        "Python": 1
+        "Fortran": 19,
+        "Python": 2
       },
       "private": 1
     },
@@ -9896,7 +10195,8 @@
       "date": "2024-02-11",
       "total": 12,
       "by_language": {
-        "Fortran": 13
+        "Fortran": 12,
+        "Shell": 1
       }
     },
     {
@@ -9917,7 +10217,8 @@
       "date": "2024-02-16",
       "total": 9,
       "by_language": {
-        "Fortran": 9
+        "Fortran": 8,
+        "Python": 1
       }
     },
     {
@@ -9997,7 +10298,8 @@
       "date": "2024-03-03",
       "total": 13,
       "by_language": {
-        "Fortran": 12
+        "Fortran": 11,
+        "Python": 1
       }
     },
     {
@@ -10011,14 +10313,16 @@
       "date": "2024-03-05",
       "total": 9,
       "by_language": {
-        "Fortran": 7
+        "Fortran": 6,
+        "Python": 1
       }
     },
     {
       "date": "2024-03-06",
       "total": 22,
       "by_language": {
-        "Fortran": 23
+        "Fortran": 21,
+        "Python": 2
       }
     },
     {
@@ -10032,15 +10336,15 @@
       "date": "2024-03-08",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "Python": 1
       }
     },
     {
       "date": "2024-03-09",
       "total": 7,
       "by_language": {
-        "C++": 1,
-        "Fortran": 6
+        "Fortran": 7
       }
     },
     {
@@ -10061,7 +10365,8 @@
       "date": "2024-03-12",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
@@ -10089,14 +10394,16 @@
       "date": "2024-03-17",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Shell": 1
       }
     },
     {
       "date": "2024-03-19",
       "total": 13,
       "by_language": {
-        "Fortran": 13
+        "Fortran": 12,
+        "Python": 1
       }
     },
     {
@@ -10110,8 +10417,8 @@
       "date": "2024-05-19",
       "total": 24,
       "by_language": {
-        "Fortran": 3,
-        "Shell": 21
+        "Fortran": 4,
+        "Shell": 20
       }
     },
     {
@@ -10125,21 +10432,25 @@
       "date": "2024-05-25",
       "total": 20,
       "by_language": {
-        "Fortran": 19
+        "CMake": 1,
+        "Fortran": 17,
+        "Perl": 1
       }
     },
     {
       "date": "2024-05-26",
       "total": 21,
       "by_language": {
-        "Fortran": 14
+        "Fortran": 13,
+        "Shell": 1
       }
     },
     {
       "date": "2024-05-27",
       "total": 13,
       "by_language": {
-        "Fortran": 12
+        "Fortran": 11,
+        "Pawn": 1
       }
     },
     {
@@ -10153,7 +10464,8 @@
       "date": "2024-06-01",
       "total": 16,
       "by_language": {
-        "Fortran": 15
+        "CMake": 1,
+        "Fortran": 14
       }
     },
     {
@@ -10181,7 +10493,8 @@
       "date": "2024-06-08",
       "total": 7,
       "by_language": {
-        "Fortran": 6
+        "Fortran": 5,
+        "Perl": 1
       }
     },
     {
@@ -10202,21 +10515,24 @@
       "date": "2024-06-11",
       "total": 14,
       "by_language": {
-        "Fortran": 12
+        "Fortran": 11,
+        "Pascal": 1
       }
     },
     {
       "date": "2024-06-12",
       "total": 19,
       "by_language": {
-        "Fortran": 21
+        "CMake": 1,
+        "Fortran": 20
       }
     },
     {
       "date": "2024-06-22",
       "total": 8,
       "by_language": {
-        "Fortran": 8
+        "CMake": 2,
+        "Fortran": 6
       }
     },
     {
@@ -10230,7 +10546,8 @@
       "date": "2024-08-04",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "Fortran": 2,
+        "Shell": 1
       }
     },
     {
@@ -10791,7 +11108,8 @@
       "date": "2024-12-29",
       "total": 5,
       "by_language": {
-        "Fortran": 2
+        "CMake": 1,
+        "Fortran": 1
       },
       "private": 3
     },
@@ -10925,7 +11243,8 @@
       "date": "2025-02-17",
       "total": 13,
       "by_language": {
-        "Fortran": 13
+        "Fortran": 12,
+        "Python": 1
       }
     },
     {
@@ -10963,7 +11282,8 @@
       "date": "2025-02-22",
       "total": 15,
       "by_language": {
-        "Fortran": 14
+        "CMake": 1,
+        "Fortran": 13
       },
       "private": 1
     },
@@ -10992,21 +11312,24 @@
       "date": "2025-03-01",
       "total": 21,
       "by_language": {
-        "Fortran": 21
+        "Fortran": 16,
+        "HTML": 5
       }
     },
     {
       "date": "2025-03-02",
       "total": 27,
       "by_language": {
-        "Fortran": 27
+        "Fortran": 17,
+        "HTML": 10
       }
     },
     {
       "date": "2025-03-03",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "HTML": 1
       }
     },
     {
@@ -11027,14 +11350,16 @@
       "date": "2025-03-07",
       "total": 7,
       "by_language": {
-        "Fortran": 7
+        "Fortran": 4,
+        "HTML": 3
       }
     },
     {
       "date": "2025-03-08",
       "total": 7,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "HTML": 1
       },
       "private": 2
     },
@@ -11058,8 +11383,8 @@
       "total": 1,
       "by_language": {
         "Batchfile": 1,
-        "C++": 2,
-        "Fortran": 1
+        "C++": 1,
+        "Fortran": 2
       }
     },
     {
@@ -11087,7 +11412,8 @@
       "date": "2025-03-18",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
@@ -11123,8 +11449,8 @@
       "date": "2025-03-23",
       "total": 17,
       "by_language": {
-        "Fortran": 15,
-        "Python": 2
+        "Fortran": 14,
+        "Python": 3
       }
     },
     {
@@ -11151,7 +11477,8 @@
       "date": "2025-03-30",
       "total": 7,
       "by_language": {
-        "Fortran": 6
+        "Fortran": 5,
+        "Python": 1
       }
     },
     {
@@ -11252,7 +11579,8 @@
       "date": "2025-04-20",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 3,
+        "Python": 2
       }
     },
     {
@@ -11274,7 +11602,9 @@
       "date": "2025-04-25",
       "total": 27,
       "by_language": {
-        "Python": 26
+        "Batchfile": 1,
+        "Python": 23,
+        "Shell": 2
       },
       "private": 1
     },
@@ -11290,7 +11620,8 @@
       "date": "2025-04-27",
       "total": 11,
       "by_language": {
-        "Fortran": 9
+        "Fortran": 8,
+        "Python": 1
       },
       "private": 1
     },
@@ -11322,8 +11653,9 @@
       "date": "2025-05-03",
       "total": 28,
       "by_language": {
-        "Fortran": 5,
-        "Python": 21
+        "Fortran": 4,
+        "Python": 20,
+        "Shell": 2
       },
       "private": 1
     },
@@ -11376,7 +11708,8 @@
       "date": "2025-05-11",
       "total": 11,
       "by_language": {
-        "Fortran": 11
+        "Fortran": 10,
+        "Python": 1
       }
     },
     {
@@ -11398,7 +11731,8 @@
       "date": "2025-05-15",
       "total": 7,
       "by_language": {
-        "Fortran": 6
+        "Fortran": 5,
+        "Python": 1
       },
       "private": 1
     },
@@ -11434,15 +11768,17 @@
       "date": "2025-05-21",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
       "date": "2025-05-23",
       "total": 34,
       "by_language": {
-        "Fortran": 16,
-        "HCL": 18
+        "CMake": 2,
+        "Fortran": 23,
+        "HCL": 9
       }
     },
     {
@@ -11485,8 +11821,8 @@
       "date": "2025-05-30",
       "total": 9,
       "by_language": {
-        "Fortran": 4,
-        "Python": 5
+        "Fortran": 3,
+        "Python": 6
       }
     },
     {
@@ -11627,7 +11963,8 @@
       "date": "2025-06-28",
       "total": 8,
       "by_language": {
-        "Python": 8
+        "GLSL": 1,
+        "Python": 7
       }
     },
     {
@@ -11702,7 +12039,8 @@
       "date": "2025-07-20",
       "total": 5,
       "by_language": {
-        "HCL": 2,
+        "Fortran": 1,
+        "HCL": 1,
         "Ruby": 1,
         "TypeScript": 2
       }
@@ -11718,7 +12056,8 @@
       "date": "2025-07-27",
       "total": 12,
       "by_language": {
-        "Fortran": 8,
+        "Fortran": 7,
+        "Perl": 1,
         "Python": 3,
         "Shell": 1
       }
@@ -11752,7 +12091,8 @@
       "date": "2025-08-02",
       "total": 13,
       "by_language": {
-        "Fortran": 3,
+        "C++": 1,
+        "Fortran": 2,
         "Python": 7
       },
       "private": 2
@@ -11863,7 +12203,7 @@
       "date": "2025-09-15",
       "total": 1,
       "by_language": {
-        "C++": 1
+        "Shell": 1
       }
     },
     {
@@ -11933,7 +12273,8 @@
       "date": "2025-10-18",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "Fortran": 2,
+        "Python": 1
       }
     },
     {
@@ -12026,7 +12367,8 @@
       "date": "2025-11-12",
       "total": 4,
       "by_language": {
-        "Python": 4
+        "Python": 3,
+        "Shell": 1
       }
     },
     {
@@ -12076,21 +12418,24 @@
       "date": "2025-11-21",
       "total": 40,
       "by_language": {
-        "Python": 38
+        "Python": 37,
+        "Shell": 1
       }
     },
     {
       "date": "2025-11-22",
       "total": 20,
       "by_language": {
-        "Python": 22
+        "Python": 21,
+        "Shell": 1
       }
     },
     {
       "date": "2025-11-23",
       "total": 18,
       "by_language": {
-        "Python": 17
+        "Python": 16,
+        "Shell": 1
       }
     },
     {
@@ -12229,7 +12574,8 @@
       "date": "2025-12-22",
       "total": 9,
       "by_language": {
-        "Python": 9
+        "Python": 8,
+        "Shell": 1
       }
     },
     {
@@ -12285,7 +12631,9 @@
       "date": "2025-12-30",
       "total": 21,
       "by_language": {
-        "Python": 21
+        "Batchfile": 1,
+        "Python": 19,
+        "Shell": 1
       }
     },
     {
@@ -12297,7 +12645,8 @@
       "date": "2026-01-01",
       "total": 6,
       "by_language": {
-        "Fortran": 2,
+        "CMake": 1,
+        "Fortran": 1,
         "Python": 3
       }
     },
@@ -12305,7 +12654,9 @@
       "date": "2026-01-02",
       "total": 28,
       "by_language": {
-        "Fortran": 27
+        "Fortran": 25,
+        "Pascal": 1,
+        "Shell": 1
       }
     },
     {
@@ -12319,21 +12670,24 @@
       "date": "2026-01-04",
       "total": 20,
       "by_language": {
-        "Fortran": 18
+        "Fortran": 17,
+        "Perl": 1
       }
     },
     {
       "date": "2026-01-05",
       "total": 25,
       "by_language": {
-        "Fortran": 25
+        "CMake": 2,
+        "Fortran": 23
       }
     },
     {
       "date": "2026-01-06",
       "total": 5,
       "by_language": {
-        "Fortran": 5,
+        "CSS": 1,
+        "Fortran": 4,
         "Python": 1
       }
     },
@@ -12342,7 +12696,8 @@
       "total": 5,
       "by_language": {
         "Fortran": 3,
-        "Python": 2
+        "Python": 1,
+        "Shell": 1
       }
     },
     {
@@ -12378,7 +12733,8 @@
       "date": "2026-01-21",
       "total": 1,
       "by_language": {
-        "Fortran": 2
+        "Fortran": 1,
+        "Shell": 1
       }
     },
     {
@@ -12558,7 +12914,9 @@
       "date": "2026-02-22",
       "total": 31,
       "by_language": {
-        "Fortran": 28
+        "Fortran": 26,
+        "Pascal": 1,
+        "Perl": 1
       },
       "private": 3
     },
@@ -12620,7 +12978,8 @@
       "date": "2026-03-04",
       "total": 9,
       "by_language": {
-        "Fortran": 8
+        "Fortran": 7,
+        "Shell": 1
       },
       "private": 1
     },
@@ -12635,7 +12994,8 @@
       "date": "2026-03-06",
       "total": 6,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 3,
+        "Python": 2
       },
       "private": 1
     },
@@ -12643,36 +13003,39 @@
       "date": "2026-03-07",
       "total": 11,
       "by_language": {
-        "Fortran": 12
+        "Fortran": 8,
+        "Python": 4
       }
     },
     {
       "date": "2026-03-08",
       "total": 27,
       "by_language": {
-        "Fortran": 22,
-        "Python": 5
+        "Fortran": 14,
+        "Python": 13
       }
     },
     {
       "date": "2026-03-09",
       "total": 9,
       "by_language": {
-        "Fortran": 9
+        "Fortran": 6,
+        "Python": 3
       }
     },
     {
       "date": "2026-03-10",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 3,
+        "Python": 2
       }
     },
     {
       "date": "2026-03-11",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "Python": 1
       }
     },
     {
@@ -12693,8 +13056,8 @@
       "date": "2026-03-15",
       "total": 20,
       "by_language": {
-        "Fortran": 11,
-        "Python": 8
+        "Fortran": 7,
+        "Python": 12
       },
       "private": 1
     },
@@ -12702,7 +13065,8 @@
       "date": "2026-03-16",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       }
     },
     {
@@ -12730,7 +13094,8 @@
       "date": "2026-03-22",
       "total": 6,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "Python": 1
       },
       "private": 2
     },
@@ -12738,7 +13103,7 @@
       "date": "2026-03-24",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "Python": 1
       }
     },
     {
@@ -12802,7 +13167,8 @@
       "total": 13,
       "by_language": {
         "Fortran": 2,
-        "Python": 10
+        "Python": 9,
+        "Shell": 1
       },
       "private": 1
     },
@@ -12818,7 +13184,8 @@
       "date": "2026-04-09",
       "total": 18,
       "by_language": {
-        "Fortran": 4,
+        "CMake": 1,
+        "Fortran": 3,
         "Python": 13
       },
       "private": 1
@@ -12930,7 +13297,8 @@
       "total": 13,
       "by_language": {
         "C++": 1,
-        "Fortran": 5
+        "Fortran": 4,
+        "Shell": 1
       },
       "private": 6
     },
@@ -12958,8 +13326,9 @@
       "date": "2026-05-16",
       "total": 14,
       "by_language": {
-        "Fortran": 8,
-        "Python": 5
+        "C++": 2,
+        "Fortran": 5,
+        "Python": 6
       },
       "private": 1
     },
@@ -12967,7 +13336,8 @@
       "date": "2026-05-17",
       "total": 34,
       "by_language": {
-        "Fortran": 32
+        "C++": 14,
+        "Fortran": 18
       },
       "private": 1
     },
@@ -12989,37 +13359,41 @@
       "date": "2026-05-21",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "C++": 1,
+        "Fortran": 2
       }
     },
     {
       "date": "2026-05-22",
       "total": 34,
       "by_language": {
-        "Fortran": 34
+        "C++": 14,
+        "Fortran": 20
       }
     },
     {
       "date": "2026-05-23",
       "total": 28,
       "by_language": {
-        "C++": 1,
-        "Fortran": 27
+        "C++": 13,
+        "Fortran": 15
       }
     },
     {
       "date": "2026-05-24",
       "total": 13,
       "by_language": {
-        "C++": 1,
-        "Fortran": 12
+        "C++": 5,
+        "Fortran": 7,
+        "MATLAB": 1
       }
     },
     {
       "date": "2026-05-25",
       "total": 6,
       "by_language": {
-        "Fortran": 2
+        "C++": 1,
+        "Fortran": 1
       },
       "private": 3
     },
@@ -13035,7 +13409,7 @@
       "date": "2026-05-27",
       "total": 1,
       "by_language": {
-        "C": 1
+        "Fortran": 1
       }
     },
     {
@@ -13055,14 +13429,16 @@
       "date": "2026-06-01",
       "total": 12,
       "by_language": {
-        "Fortran": 12
+        "Fortran": 9,
+        "Python": 2,
+        "Shell": 1
       }
     },
     {
       "date": "2026-06-02",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "Python": 1
       }
     },
     {
@@ -13076,7 +13452,8 @@
       "date": "2026-06-04",
       "total": 5,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 3,
+        "Python": 2
       }
     },
     {
@@ -13211,7 +13588,7 @@
       "date": "2026-07-18",
       "total": 1,
       "by_language": {
-        "Fortran": 1
+        "CMake": 1
       }
     },
     {
@@ -13225,7 +13602,8 @@
       "date": "2026-07-22",
       "total": 3,
       "by_language": {
-        "Fortran": 3
+        "Fortran": 2,
+        "Python": 1
       }
     },
     {
@@ -13256,7 +13634,8 @@
       "date": "2026-08-07",
       "total": 2,
       "by_language": {
-        "Fortran": 2
+        "C++": 1,
+        "Fortran": 1
       }
     },
     {
@@ -13305,7 +13684,8 @@
       "date": "2026-08-28",
       "total": 6,
       "by_language": {
-        "C++": 5,
+        "C++": 3,
+        "Fortran": 2,
         "Python": 1
       }
     },
@@ -13313,14 +13693,16 @@
       "date": "2026-08-29",
       "total": 25,
       "by_language": {
-        "C++": 25
+        "C++": 17,
+        "Fortran": 8
       }
     },
     {
       "date": "2026-08-30",
       "total": 9,
       "by_language": {
-        "C++": 5
+        "C++": 3,
+        "Fortran": 2
       },
       "private": 4
     },
@@ -13328,28 +13710,32 @@
       "date": "2026-09-01",
       "total": 13,
       "by_language": {
-        "C++": 13
+        "C++": 9,
+        "Fortran": 4
       }
     },
     {
       "date": "2026-09-02",
       "total": 10,
       "by_language": {
-        "C++": 10
+        "C++": 6,
+        "Fortran": 4
       }
     },
     {
       "date": "2026-09-03",
       "total": 4,
       "by_language": {
-        "C++": 4
+        "C++": 3,
+        "Fortran": 1
       }
     },
     {
       "date": "2026-09-04",
       "total": 9,
       "by_language": {
-        "C++": 7,
+        "C++": 5,
+        "Fortran": 2,
         "Shell": 1
       },
       "private": 1
@@ -13358,7 +13744,8 @@
       "date": "2026-09-05",
       "total": 19,
       "by_language": {
-        "C++": 4
+        "C++": 2,
+        "Fortran": 2
       },
       "private": 14
     },
@@ -13423,101 +13810,134 @@
       "date": "2026-09-20",
       "total": 17,
       "by_language": {
-        "C++": 1,
-        "Fortran": 16
+        "Fortran": 13,
+        "HTML": 3,
+        "Python": 1
       }
     },
     {
       "date": "2026-09-21",
       "total": 26,
       "by_language": {
-        "Fortran": 26
+        "Fortran": 20,
+        "HTML": 4,
+        "Python": 2
       }
     },
     {
       "date": "2026-09-23",
       "total": 9,
       "by_language": {
-        "Fortran": 8
+        "CSS": 1,
+        "Fortran": 5,
+        "HTML": 1,
+        "JavaScript": 1
       }
     },
     {
       "date": "2026-09-25",
       "total": 6,
       "by_language": {
-        "Fortran": 6
+        "Fortran": 4,
+        "HTML": 1,
+        "Python": 1
       }
     },
     {
       "date": "2026-09-26",
       "total": 28,
       "by_language": {
-        "Fortran": 28
+        "Fortran": 21,
+        "HTML": 5,
+        "Python": 2
       }
     },
     {
       "date": "2026-09-27",
       "total": 91,
       "by_language": {
-        "Fortran": 91
+        "CSS": 1,
+        "Fortran": 68,
+        "HTML": 15,
+        "JavaScript": 1,
+        "Python": 5,
+        "Shell": 1
       }
     },
     {
       "date": "2026-09-28",
       "total": 26,
       "by_language": {
-        "Fortran": 24
+        "Fortran": 19,
+        "HTML": 3,
+        "Python": 2
       }
     },
     {
       "date": "2026-09-29",
       "total": 25,
       "by_language": {
-        "Fortran": 25
+        "Fortran": 24,
+        "HTML": 1
       }
     },
     {
       "date": "2026-09-30",
       "total": 14,
       "by_language": {
-        "Fortran": 15
+        "Fortran": 13,
+        "HTML": 1,
+        "Python": 1
       }
     },
     {
       "date": "2026-10-01",
       "total": 33,
       "by_language": {
-        "Fortran": 32,
-        "Shell": 1
+        "Batchfile": 1,
+        "CSS": 1,
+        "Fortran": 23,
+        "HTML": 5,
+        "JavaScript": 1,
+        "Python": 2
       }
     },
     {
       "date": "2026-10-02",
       "total": 39,
       "by_language": {
-        "Fortran": 39
+        "Fortran": 30,
+        "HTML": 6,
+        "Python": 2,
+        "Shell": 1
       }
     },
     {
       "date": "2026-10-03",
       "total": 50,
       "by_language": {
-        "Fortran": 48,
-        "Python": 1
+        "CSS": 1,
+        "Fortran": 39,
+        "HTML": 5,
+        "Python": 3,
+        "Shell": 1
       }
     },
     {
       "date": "2026-10-04",
       "total": 43,
       "by_language": {
-        "Fortran": 43
+        "Fortran": 37,
+        "HTML": 4,
+        "Python": 2
       }
     },
     {
       "date": "2026-10-05",
       "total": 4,
       "by_language": {
-        "Fortran": 4
+        "Fortran": 3,
+        "HTML": 1
       }
     },
     {
@@ -13525,7 +13945,8 @@
       "total": 2,
       "by_language": {
         "C++": 1,
-        "Fortran": 2
+        "Fortran": 1,
+        "JavaScript": 1
       }
     },
     {
@@ -13554,16 +13975,19 @@
       "total": 52,
       "by_language": {
         "C++": 1,
-        "Fortran": 6,
-        "Python": 43
+        "Fortran": 5,
+        "HTML": 2,
+        "Python": 42
       }
     },
     {
       "date": "2026-10-11",
       "total": 62,
       "by_language": {
+        "CSS": 1,
         "Fortran": 7,
-        "Python": 55
+        "HTML": 1,
+        "Python": 53
       }
     },
     {
@@ -13578,7 +14002,8 @@
       "date": "2026-10-13",
       "total": 38,
       "by_language": {
-        "Fortran": 3,
+        "Fortran": 2,
+        "HTML": 1,
         "Python": 32,
         "Rust": 1
       }
@@ -13587,15 +14012,18 @@
       "date": "2026-10-14",
       "total": 23,
       "by_language": {
-        "Fortran": 4,
-        "Python": 19
+        "Fortran": 3,
+        "HTML": 1,
+        "JavaScript": 1,
+        "Python": 18
       }
     },
     {
       "date": "2026-10-15",
       "total": 13,
       "by_language": {
-        "Fortran": 6,
+        "Fortran": 5,
+        "HTML": 1,
         "Python": 7
       }
     },
@@ -13603,7 +14031,8 @@
       "date": "2026-10-16",
       "total": 25,
       "by_language": {
-        "Fortran": 3,
+        "CSS": 1,
+        "Fortran": 2,
         "JavaScript": 1,
         "Python": 23
       }
@@ -13613,15 +14042,16 @@
       "total": 34,
       "by_language": {
         "Fortran": 2,
-        "Python": 32
+        "HTML": 1,
+        "Python": 31
       }
     },
     {
       "date": "2026-10-18",
       "total": 36,
       "by_language": {
-        "Fortran": 19,
-        "Python": 14
+        "Fortran": 18,
+        "Python": 15
       }
     },
     {
@@ -13644,7 +14074,8 @@
       "date": "2026-10-21",
       "total": 6,
       "by_language": {
-        "Python": 6
+        "HTML": 1,
+        "Python": 5
       }
     },
     {
@@ -13653,7 +14084,7 @@
       "by_language": {
         "Python": 1
       },
-      "private": 14
+      "private": 15
     },
     {
       "date": "2026-10-23",
@@ -13668,8 +14099,9 @@
       "total": 49,
       "by_language": {
         "C++": 1,
-        "Fortran": 43,
-        "Python": 3
+        "Fortran": 40,
+        "Python": 5,
+        "Shell": 1
       },
       "private": 2
     },
@@ -13677,17 +14109,19 @@
       "date": "2026-10-25",
       "total": 71,
       "by_language": {
-        "Fortran": 30,
-        "HTML": 41,
-        "Python": 1
+        "C++": 5,
+        "Fortran": 28,
+        "HTML": 37,
+        "Python": 1,
+        "Shell": 1
       }
     },
     {
       "date": "2026-10-26",
       "total": 15,
       "by_language": {
-        "Fortran": 1,
-        "HTML": 14
+        "Fortran": 2,
+        "HTML": 13
       }
     },
     {
@@ -13695,24 +14129,27 @@
       "total": 52,
       "by_language": {
         "C++": 3,
-        "Fortran": 1,
-        "HTML": 48
+        "Fortran": 4,
+        "GLSL": 1,
+        "HTML": 44
       }
     },
     {
       "date": "2026-10-28",
       "total": 17,
       "by_language": {
-        "Fortran": 1,
-        "HTML": 16
+        "Fortran": 2,
+        "HTML": 14,
+        "Python": 1
       }
     },
     {
       "date": "2026-10-29",
       "total": 27,
       "by_language": {
-        "Fortran": 2,
-        "HTML": 22,
+        "C++": 1,
+        "Fortran": 3,
+        "HTML": 20,
         "Python": 2
       },
       "private": 1
@@ -13721,18 +14158,22 @@
       "date": "2026-10-30",
       "total": 16,
       "by_language": {
-        "Batchfile": 1,
         "C++": 1,
-        "HTML": 15
+        "Fortran": 1,
+        "HTML": 14,
+        "Shell": 1
       }
     },
     {
       "date": "2026-10-31",
       "total": 69,
       "by_language": {
-        "Fortran": 37,
-        "HTML": 28,
-        "Python": 3
+        "CSS": 1,
+        "Fortran": 36,
+        "HTML": 25,
+        "JavaScript": 2,
+        "Python": 3,
+        "Shell": 1
       },
       "private": 1
     },
@@ -13740,15 +14181,18 @@
       "date": "2026-11-01",
       "total": 65,
       "by_language": {
-        "Fortran": 63,
-        "Python": 2
+        "CSS": 1,
+        "Fortran": 58,
+        "JavaScript": 1,
+        "Python": 5
       }
     },
     {
       "date": "2026-11-02",
       "total": 23,
       "by_language": {
-        "Fortran": 18
+        "Fortran": 17,
+        "Python": 1
       },
       "private": 4
     },
@@ -13756,7 +14200,10 @@
       "date": "2026-11-03",
       "total": 92,
       "by_language": {
-        "Fortran": 91
+        "C++": 6,
+        "CMake": 1,
+        "Fortran": 82,
+        "Python": 2
       },
       "private": 1
     },
@@ -13764,7 +14211,8 @@
       "date": "2026-11-04",
       "total": 19,
       "by_language": {
-        "Fortran": 17
+        "CSS": 1,
+        "Fortran": 16
       },
       "private": 2
     },
@@ -13772,16 +14220,21 @@
       "date": "2026-11-05",
       "total": 23,
       "by_language": {
-        "Fortran": 14,
-        "HTML": 10
+        "C": 1,
+        "C++": 1,
+        "Fortran": 12,
+        "HTML": 9,
+        "Python": 1
       }
     },
     {
       "date": "2026-11-06",
       "total": 26,
       "by_language": {
-        "Fortran": 12,
-        "HTML": 12
+        "Fortran": 11,
+        "GLSL": 1,
+        "HTML": 11,
+        "Python": 1
       },
       "private": 2
     },
@@ -13797,14 +14250,18 @@
       "date": "2026-11-08",
       "total": 43,
       "by_language": {
-        "Fortran": 43
+        "Cython": 2,
+        "Fortran": 39,
+        "HTML": 1,
+        "Python": 1
       }
     },
     {
       "date": "2026-11-09",
       "total": 21,
       "by_language": {
-        "Fortran": 17,
+        "Cython": 1,
+        "Fortran": 16,
         "Python": 3
       },
       "private": 1
@@ -13813,22 +14270,27 @@
       "date": "2026-11-10",
       "total": 38,
       "by_language": {
-        "Fortran": 37,
-        "Python": 2
+        "Cython": 1,
+        "Fortran": 35,
+        "Python": 3
       }
     },
     {
       "date": "2026-11-11",
       "total": 37,
       "by_language": {
-        "Fortran": 37
+        "C": 1,
+        "Cython": 1,
+        "Fortran": 34,
+        "Python": 1
       }
     },
     {
       "date": "2026-11-12",
       "total": 19,
       "by_language": {
-        "Fortran": 18
+        "Cython": 1,
+        "Fortran": 17
       },
       "private": 1
     },
@@ -13836,7 +14298,8 @@
       "date": "2026-11-13",
       "total": 20,
       "by_language": {
-        "Fortran": 19,
+        "Cython": 1,
+        "Fortran": 18,
         "HTML": 2
       }
     },
@@ -13845,7 +14308,8 @@
       "total": 26,
       "by_language": {
         "Fortran": 12,
-        "HTML": 13
+        "HTML": 12,
+        "Python": 1
       },
       "private": 1
     },
@@ -13853,7 +14317,8 @@
       "date": "2026-11-15",
       "total": 31,
       "by_language": {
-        "Fortran": 28,
+        "Cython": 1,
+        "Fortran": 27,
         "HTML": 2
       },
       "private": 1
@@ -13863,7 +14328,7 @@
       "total": 7,
       "by_language": {
         "Fortran": 5,
-        "HTML": 1
+        "Python": 1
       },
       "private": 1
     },
@@ -13871,15 +14336,16 @@
       "date": "2026-11-17",
       "total": 14,
       "by_language": {
-        "Fortran": 15
+        "C++": 1,
+        "Fortran": 14
       }
     },
     {
       "date": "2026-11-18",
       "total": 16,
       "by_language": {
-        "C++": 1,
-        "Fortran": 14
+        "C++": 2,
+        "Fortran": 13
       },
       "private": 1
     },
@@ -13887,7 +14353,8 @@
       "date": "2026-11-19",
       "total": 15,
       "by_language": {
-        "Fortran": 15
+        "Fortran": 14,
+        "Shell": 1
       }
     },
     {
@@ -13901,22 +14368,25 @@
       "date": "2026-11-21",
       "total": 9,
       "by_language": {
-        "Fortran": 9
+        "Fortran": 8,
+        "Python": 1
       }
     },
     {
       "date": "2026-11-22",
       "total": 31,
       "by_language": {
-        "Fortran": 7
+        "Fortran": 6,
+        "Python": 1
       },
-      "private": 21
+      "private": 22
     },
     {
       "date": "2026-11-23",
       "total": 21,
       "by_language": {
-        "Fortran": 3
+        "Cython": 1,
+        "Fortran": 2
       },
       "private": 16
     },
@@ -13932,17 +14402,119 @@
       "date": "2026-11-25",
       "total": 12,
       "by_language": {
-        "Fortran": 5
+        "Fortran": 4,
+        "HTML": 1
       },
       "private": 6
     },
     {
       "date": "2026-11-26",
-      "total": 30,
+      "total": 31,
       "by_language": {
-        "Fortran": 18
+        "Fortran": 17,
+        "HTML": 1,
+        "Python": 1
+      },
+      "private": 11
+    },
+    {
+      "date": "2026-11-27",
+      "total": 20,
+      "by_language": {
+        "Fortran": 9
       },
       "private": 10
+    },
+    {
+      "date": "2026-11-28",
+      "total": 64,
+      "by_language": {
+        "Fortran": 60,
+        "TeX": 4
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "total": 61,
+      "by_language": {
+        "Fortran": 58,
+        "Shell": 1,
+        "TeX": 1
+      },
+      "private": 1
+    },
+    {
+      "date": "2026-11-30",
+      "total": 14,
+      "by_language": {
+        "Fortran": 12,
+        "Python": 2
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "total": 17,
+      "by_language": {
+        "Fortran": 9,
+        "Python": 1
+      },
+      "private": 6
+    },
+    {
+      "date": "2026-12-02",
+      "total": 10,
+      "by_language": {
+        "Fortran": 10
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "total": 14,
+      "by_language": {
+        "Fortran": 10,
+        "Python": 1
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "total": 7,
+      "by_language": {
+        "Fortran": 10
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "total": 85,
+      "by_language": {
+        "Fortran": 82,
+        "Python": 1,
+        "Shell": 1
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "total": 85,
+      "by_language": {
+        "CMake": 8,
+        "Fortran": 76,
+        "Python": 1,
+        "TeX": 1
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "total": 21,
+      "by_language": {
+        "Fortran": 21
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "total": 10,
+      "by_language": {
+        "Cython": 1,
+        "Fortran": 9
+      }
     }
   ],
   "truncated_windows": [],
