@@ -611,12 +611,18 @@ fn leaf_color(b: &Bonsai, lang: Option<&str>, pick: f64) -> Rgb {
 }
 
 /// A language below this share of the public leaves is drawn forward, the
-/// smaller the further, up to `LIFT`: in front of the whole crown.
+/// smaller the further: `LIFT` at half this share, in front of the whole
+/// crown.
 const SMALL: f64 = 0.15;
 const LIFT: f64 = 120.0;
 
 /// Draws a small language's leaves in front of a big one's: by its share of
 /// the public leaves, so the lift grows and fades smoothly as work shifts.
+///
+/// The lift grows with the inverse of the share, not linearly: two small
+/// languages then lie hundreds of units apart (2% against 4% is 450), so
+/// the smaller one's cloud stays in front even when it grows deep behind
+/// the other's.
 fn lift_small(tufts: &mut [Tuft], langs: &[Option<&str>]) {
     let mut count: std::collections::BTreeMap<&str, f64> = std::collections::BTreeMap::new();
     for l in langs.iter().flatten() {
@@ -626,7 +632,7 @@ fn lift_small(tufts: &mut [Tuft], langs: &[Option<&str>]) {
     for (t, l) in tufts.iter_mut().zip(langs) {
         if let Some(l) = l {
             let share = count[l] / public;
-            t.lift = LIFT * (1.0 - share / SMALL).clamp(0.0, 1.0);
+            t.lift = LIFT * (SMALL / share - 1.0).max(0.0);
         }
     }
 }
