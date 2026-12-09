@@ -563,7 +563,12 @@ mod tests {
     /// share of the image.
     #[cfg(feature = "png")]
     fn mass(b: &Bonsai) -> (f64, f64, f64) {
-        let tree = resvg::usvg::Tree::from_str(&svg(b), &resvg::usvg::Options::default()).unwrap();
+        let tree = resvg::usvg::Tree::from_str(
+            &svg(b),
+            &resvg::usvg::Options::default(),
+            &resvg::usvg::Resolvers::default(),
+        )
+        .unwrap();
         let size = tree.size();
         let scale = 400.0 / size.width();
         let (w, h) = (400, (size.height() * scale).ceil() as u32);

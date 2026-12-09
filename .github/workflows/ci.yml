@@ -122,7 +122,7 @@ jobs:
   # The oldest Rust the crate claims (rust-version): it must build and pass.
   # rust-toolchain.toml pins newer, so the toolchain is named on the command.
   msrv:
-    name: MSRV (1.88)
+    name: MSRV (1.89)
     needs: check
     runs-on: ubuntu-latest
     steps:
@@ -131,10 +131,10 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@5445741acf05630efa19e221cc588ebe0842b13d # 1.88.0
+        uses: dtolnay/rust-toolchain@d92bbbb03544f480ed5c7ba4b54020e4ed2c4f65 # 1.89.0
 
       - name: Test
-        run: cargo +1.88.0 test --all-features --locked
+        run: cargo +1.89.0 test --all-features --locked
 
   determinism:
     name: Byte-identical on every platform

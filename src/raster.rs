@@ -10,8 +10,8 @@ use crate::Error;
 /// When resvg can't parse the document or allocate the image.
 pub fn png(svg: &str, width: u32) -> Result<Vec<u8>, Error> {
     let options = resvg::usvg::Options::default();
-    let tree =
-        resvg::usvg::Tree::from_str(svg, &options).map_err(|e| Error::Render(e.to_string()))?;
+    let tree = resvg::usvg::Tree::from_str(svg, &options, &resvg::usvg::Resolvers::default())
+        .map_err(|e| Error::Render(e.to_string()))?;
     let size = tree.size();
     let scale = width as f32 / size.width();
     #[allow(
