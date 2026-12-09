@@ -615,6 +615,9 @@ fn leaf_color(b: &Bonsai, lang: Option<&str>, pick: f64) -> Rgb {
 /// crown.
 const SMALL: f64 = 0.15;
 const LIFT: f64 = 120.0;
+/// The most a leaf is lifted, reached below a 1.6% share: the painter draws
+/// drip tubing this far and more in front, so no leaf covers it.
+pub const MAX_LIFT: f64 = 1000.0;
 
 /// Draws a small language's leaves in front of a big one's: by its share of
 /// the public leaves, so the lift grows and fades smoothly as work shifts.
@@ -632,7 +635,7 @@ fn lift_small(tufts: &mut [Tuft], langs: &[Option<&str>]) {
     for (t, l) in tufts.iter_mut().zip(langs) {
         if let Some(l) = l {
             let share = count[l] / public;
-            t.lift = LIFT * (SMALL / share - 1.0).max(0.0);
+            t.lift = (LIFT * (SMALL / share - 1.0)).clamp(0.0, MAX_LIFT);
         }
     }
 }

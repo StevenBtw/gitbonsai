@@ -729,7 +729,7 @@ fn attribute(api: &dyn GraphQl, acc: &mut Accumulator) -> Result<(), Error> {
             };
             params.push(format!("$o{i}:String!,$n{i}:String!"));
             fields.push(format!(
-                "r{i}:repository(owner:$o{i},name:$n{i}){{languages(first:100){{edges{{size node{{name color}}}}}}}}"
+                "r{i}:repository(owner:$o{i},name:$n{i}){{languages(first:100,orderBy:{{field:SIZE,direction:DESC}}){{edges{{size node{{name color}}}}}}}}"
             ));
             variables.push((format!("o{i}"), owner.to_string()));
             variables.push((format!("n{i}"), repo.to_string()));
