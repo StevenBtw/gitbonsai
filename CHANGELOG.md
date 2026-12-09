@@ -8,7 +8,7 @@ Language release: a repository's contributions count toward all of its languages
 
 ### Changed
 
-- **A repository's work is split over all its languages**: each contribution counts toward the repository's languages by their share of its code (a repository of 70% Rust and 30% Python gives Rust 7 of every 10 contributions), where it counted only toward the main language. The languages are fetched once per run, one query per 50 repositories, so a run adds one or two calls to the API.
+- **A repository's work is split over all its languages**: each contribution counts toward the repository's languages by their share of its code (a repository of 70% Rust and 30% Python gives Rust 7 of every 10 contributions), where it counted only toward the main language. The languages are fetched once per run: one query per 50 repositories the run collects.
 - **The example trees grow from fresh activity**: the five real profiles on gitbonsai.dev and in the README are grown with the new language split, from their activity up to 2026-12-08.
 
 ### Fixed
