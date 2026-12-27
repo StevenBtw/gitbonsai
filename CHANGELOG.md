@@ -2,6 +2,14 @@
 
 All notable changes to gitbonsai, a Japanese maple bonsai grown from GitHub activity. A change to how a tree grows or looks is at least a minor version, because people notice their tree changing; a patch only fixes drawing bugs, wood or leaves drawn where they were never meant to be.
 
+## [0.7.1] - 2026-12-27
+
+Maintenance release: updates the dependencies this package ships. The last full release is [0.7.0](https://github.com/StevenBtw/gitbonsai/releases/tag/v0.7.0).
+
+### Dependencies
+
+- **Locked dependencies are refreshed**: 7 packages in `Cargo.lock` moved to newer versions.
+
 ## [0.7.0] - 2026-12-09
 
 Language release: a repository's contributions count toward all of its languages, each by its share of the repository's code, instead of only its main language. Every tree changes a little, most where repositories mix languages, and small languages start to show in the crown. A snapshot from an earlier version is collected again in full on its next run.
